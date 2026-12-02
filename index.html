@@ -11,9 +11,126 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Live Background Fast-Moving Job Hunt Canvas */
+        #bgJobHuntCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .job-hunt-hud {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 25;
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(190, 242, 100, 0.45);
+            color: #f8fafc;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.66rem;
+            letter-spacing: 0.08em;
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.24);
+            backdrop-filter: blur(8px);
+        }
+
+        .job-hunt-hud i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #bef264;
+            box-shadow: 0 0 10px #bef264;
+        }
+
+        .job-hunt-hud strong {
+            color: #bef264;
+        }
+
+        .job-hired-toast {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10002;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            border: 1.5px solid #bef264;
+            color: #ffffff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1.25;
+            white-space: nowrap;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.45), 0 0 22px rgba(190, 242, 100, 0.35);
+            animation: jobToastFloat 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .job-hired-toast span {
+            display: block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: #bef264;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        @keyframes jobToastFloat {
+            0% {
+                opacity: 0;
+                transform: translate3d(calc(var(--tx) - 50%), calc(var(--ty) - 10px), 0) scale(0.75);
+            }
+            16% {
+                opacity: 1;
+                transform: translate3d(calc(var(--tx) - 50%), calc(var(--ty) - 28px), 0) scale(1.04);
+            }
+            75% {
+                opacity: 1;
+                transform: translate3d(calc(var(--tx) - 50%), calc(var(--ty) - 54px), 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--tx) - 50%), calc(var(--ty) - 76px), 0) scale(0.92);
+            }
+        }
+
+        .site-header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .work-modal {
+            z-index: 200;
+        }
+
+        .portfolio-intro {
+            z-index: 300;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #bgJobHuntCanvas,
+            .job-hunt-hud,
+            .job-hired-toast {
+                display: none !important;
+            }
+        }
+
         /* Certifications Section */
         .certifications-section {
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.88) 0%, rgba(241, 245, 249, 0.9) 100%);
         }
 
         .certs-grid {
@@ -462,7 +579,6 @@
         .work-modal {
             position: fixed;
             inset: 0;
-            z-index: 200;
             display: grid;
             place-items: center;
             padding: 20px;
@@ -684,17 +800,341 @@
 
         @media (max-width:520px) { .experience-card { padding:23px; box-shadow:9px 10px 0 #bef264; } .experience-title { align-items:flex-start; } .inspection-visual { width:100px; height:85px; flex-basis:100px; } .inspect-seat { top:32px; left:19px; } .experience-meta span:last-child { margin-left:0; } }
         .achievement-badge { position:relative; isolation:isolate; overflow:hidden; padding:17px 18px; border-color:rgba(253,224,71,.55); background:linear-gradient(110deg,rgba(120,53,15,.5),rgba(250,204,21,.13) 48%,rgba(30,41,59,.4)); box-shadow:inset 0 1px rgba(255,255,255,.09),0 10px 25px rgba(2,6,23,.18); } .achievement-badge::before { content:''; position:absolute; z-index:-1; top:-110%; bottom:-110%; width:34%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); transform:rotate(19deg); animation:achievementShine 4.2s ease-in-out infinite; } .achievement-medal { width:59px; height:59px; flex-basis:59px; background:conic-gradient(from 30deg,#fef3c7,#f59e0b,#fff7d6,#d97706,#fef3c7); color:#6b3400; box-shadow:0 0 0 1px #fde68a,0 8px 16px rgba(120,53,15,.5); animation:achievementFloat 3.2s ease-in-out infinite; } .achievement-medal::before { width:76px; height:76px; border-style:solid; border-color:rgba(253,224,71,.24); animation:achievementOrbit 5s linear infinite; } .achievement-medal::after { content:'✦'; position:absolute; top:-15px; right:-14px; color:#fef08a; font-size:1rem; text-shadow:0 0 12px #fde047; animation:achievementSpark 1.7s ease-in-out infinite; } .achievement-medal i { top:7px; left:50%; transform:translateX(-50%); padding:2px 5px; border-radius:4px; color:#7c2d12; background:rgba(255,255,255,.48); font-size:.48rem; letter-spacing:.06em; } .achievement-medal span { margin-top:13px; font-size:1.45rem; filter:drop-shadow(0 1px 0 #fef3c7); } .achievement-badge p { color:#fde68a; } .achievement-badge h4 { font-size:.94rem; } @keyframes achievementFloat { 50% { transform:translateY(-6px) rotate(5deg); } } @keyframes achievementOrbit { to { transform:rotate(360deg); } } @keyframes achievementSpark { 50% { transform:scale(1.6) rotate(45deg); opacity:.48; } } @keyframes achievementShine { 0%,55% { left:-45%; } 100% { left:125%; } }
-        .education-section { background:linear-gradient(135deg,#fff7ed,#fffbeb 55%,#fef3c7); overflow:hidden; } .education-layout { display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:9%; } .education-visual { min-height:330px; display:grid; place-items:center; position:relative; } .knowledge-orbit { position:absolute; width:250px; aspect-ratio:1; border:1px dashed rgba(180,83,9,.38); border-radius:50%; animation:spin 16s linear infinite; } .knowledge-orbit i { position:absolute; top:13px; left:50%; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 16px #f59e0b; } .orbit-b { width:175px; border-style:solid; border-color:rgba(124,58,237,.28); animation-direction:reverse; animation-duration:10s; } .orbit-b i { background:#8b5cf6; box-shadow:0 0 16px #8b5cf6; } .graduation-cap { width:110px; height:92px; position:relative; z-index:1; animation:capFloat 3.4s ease-in-out infinite; } .graduation-cap b { position:absolute; top:18px; left:4px; width:102px; height:49px; background:#4c1d95; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); box-shadow:0 8px 14px rgba(76,29,149,.25); } .graduation-cap i { position:absolute; top:57px; left:35px; width:42px; height:22px; border-radius:0 0 16px 16px; background:#6d28d9; } .graduation-cap::after { content:''; position:absolute; top:40px; right:0; width:2px; height:41px; background:#f59e0b; transform:rotate(18deg); transform-origin:top; } .knowledge-label { position:absolute; bottom:20px; color:#92400e; font:600 .66rem var(--mono); letter-spacing:.17em; } .education-card { padding:35px; border:1px solid #fed7aa; border-radius:16px; background:rgba(255,255,255,.75); box-shadow:16px 18px 0 #fdba74; backdrop-filter:blur(10px); } .education-card h2 { margin:13px 0 28px; font-size:clamp(2rem,4vw,3.5rem); } .education-school { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 0; border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa; } .education-school h3 { font-size:1.1rem; } .education-school p,.education-degree { color:#8a5b35; font-size:.8rem; } .education-school > span { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:#fff; background:#7c3aed; font:600 .68rem var(--mono); animation:schoolBadge 2.5s ease-in-out infinite; } .education-degree { margin:20px 0; } .education-degree strong { color:#5b21b6; } .cgpa-meter { display:inline-flex; align-items:center; gap:7px; padding:11px 15px; border:1px solid #f3d4b1; border-radius:99px; background:#fff7ed; box-shadow:0 5px 14px rgba(180,83,9,.08); animation:cgpaFloat 3s ease-in-out infinite; } .cgpa-meter span { color:#92400e; font:500 .58rem var(--mono); text-transform:uppercase; letter-spacing:.08em; } .cgpa-meter strong { color:#7c3aed; font-size:1.65rem; letter-spacing:-.08em; } .cgpa-meter small { color:#9a7b5c; font:500 .65rem var(--mono); } .cgpa-meter em { color:#f59e0b; font-style:normal; animation:cgpaSpark 1.8s ease-in-out infinite; } @keyframes capFloat { 50% { transform:translateY(-13px) rotate(-4deg); } } @keyframes schoolBadge { 50% { transform:rotate(8deg) scale(1.08); } } @keyframes cgpaFloat { 50% { transform:translateY(-4px); box-shadow:0 8px 18px rgba(124,58,237,.16); } } @keyframes cgpaSpark { 50% { transform:scale(1.35) rotate(30deg); opacity:.45; } }
+        .education-section { background:linear-gradient(135deg,rgba(255,247,237,0.9),rgba(255,251,235,0.9) 55%,rgba(254,243,199,0.92)); overflow:hidden; } .education-layout { display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:9%; } .education-visual { min-height:330px; display:grid; place-items:center; position:relative; } .knowledge-orbit { position:absolute; width:250px; aspect-ratio:1; border:1px dashed rgba(180,83,9,.38); border-radius:50%; animation:spin 16s linear infinite; } .knowledge-orbit i { position:absolute; top:13px; left:50%; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 16px #f59e0b; } .orbit-b { width:175px; border-style:solid; border-color:rgba(124,58,237,.28); animation-direction:reverse; animation-duration:10s; } .orbit-b i { background:#8b5cf6; box-shadow:0 0 16px #8b5cf6; } .graduation-cap { width:110px; height:92px; position:relative; z-index:1; animation:capFloat 3.4s ease-in-out infinite; } .graduation-cap b { position:absolute; top:18px; left:4px; width:102px; height:49px; background:#4c1d95; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); box-shadow:0 8px 14px rgba(76,29,149,.25); } .graduation-cap i { position:absolute; top:57px; left:35px; width:42px; height:22px; border-radius:0 0 16px 16px; background:#6d28d9; } .graduation-cap::after { content:''; position:absolute; top:40px; right:0; width:2px; height:41px; background:#f59e0b; transform:rotate(18deg); transform-origin:top; } .knowledge-label { position:absolute; bottom:20px; color:#92400e; font:600 .66rem var(--mono); letter-spacing:.17em; } .education-card { padding:35px; border:1px solid #fed7aa; border-radius:16px; background:rgba(255,255,255,.75); box-shadow:16px 18px 0 #fdba74; backdrop-filter:blur(10px); } .education-card h2 { margin:13px 0 28px; font-size:clamp(2rem,4vw,3.5rem); } .education-school { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 0; border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa; } .education-school h3 { font-size:1.1rem; } .education-school p,.education-degree { color:#8a5b35; font-size:.8rem; } .education-school > span { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:#fff; background:#7c3aed; font:600 .68rem var(--mono); animation:schoolBadge 2.5s ease-in-out infinite; } .education-degree { margin:20px 0; } .education-degree strong { color:#5b21b6; } .cgpa-meter { display:inline-flex; align-items:center; gap:7px; padding:11px 15px; border:1px solid #f3d4b1; border-radius:99px; background:#fff7ed; box-shadow:0 5px 14px rgba(180,83,9,.08); animation:cgpaFloat 3s ease-in-out infinite; } .cgpa-meter span { color:#92400e; font:500 .58rem var(--mono); text-transform:uppercase; letter-spacing:.08em; } .cgpa-meter strong { color:#7c3aed; font-size:1.65rem; letter-spacing:-.08em; } .cgpa-meter small { color:#9a7b5c; font:500 .65rem var(--mono); } .cgpa-meter em { color:#f59e0b; font-style:normal; animation:cgpaSpark 1.8s ease-in-out infinite; } @keyframes capFloat { 50% { transform:translateY(-13px) rotate(-4deg); } } @keyframes schoolBadge { 50% { transform:rotate(8deg) scale(1.08); } } @keyframes cgpaFloat { 50% { transform:translateY(-4px); box-shadow:0 8px 18px rgba(124,58,237,.16); } } @keyframes cgpaSpark { 50% { transform:scale(1.35) rotate(30deg); opacity:.45; } }
         @media (max-width:800px) { .education-layout { grid-template-columns:1fr; gap:20px; } .education-visual { min-height:250px; } }
         @media (max-width:520px) { .education-card { padding:25px; box-shadow:9px 10px 0 #fdba74; } .education-school h3 { font-size:1rem; } }
         .education-photo { display:block; min-height:0; height:350px; overflow:hidden; border:1px solid #fed7aa; border-radius:16px; background:#1f2937; box-shadow:15px 17px 0 #c4b5fd; } .education-photo img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; filter:contrast(1.05) saturate(.9); animation:campusBreathe 13s ease-in-out infinite alternate; } .education-photo::before { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(to top,rgba(15,23,42,.75),transparent 52%); pointer-events:none; } .education-photo::after { content:''; position:absolute; z-index:2; inset:11px; border:1px solid rgba(255,255,255,.3); border-radius:9px; pointer-events:none; } .education-photo figcaption { position:absolute; z-index:3; bottom:19px; left:19px; display:flex; align-items:center; gap:8px; color:#fff; font:500 .61rem var(--mono); letter-spacing:.07em; text-transform:uppercase; } .education-photo figcaption span { width:7px; height:7px; border-radius:50%; background:#c4b5fd; box-shadow:0 0 12px #c4b5fd; animation:statusPulse 2s ease-in-out infinite; } @keyframes campusBreathe { to { transform:scale(1.075); } } @media (max-width:800px) { .education-photo { height:300px; } }
         .skills-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } @media (max-width:950px) { .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (max-width:560px) { .skills-grid { grid-template-columns:1fr; } }
         .hero-identity { display:flex; align-items:center; gap:11px; color:#526076; font:600 1.08rem var(--sans); } .hero-identity > span { display:inline-block; animation:identityLift 3.6s ease-in-out infinite; } .hero-identity > span:last-of-type { animation-delay:-1.15s; } .hero-identity b { width:31px; height:31px; display:grid; place-items:center; position:relative; border-radius:50%; color:#fff; background:linear-gradient(135deg,#4f46e5,#7c3aed); box-shadow:0 0 0 5px rgba(79,70,229,.1),0 0 22px rgba(79,70,229,.35); font-size:1.35rem; line-height:1; animation:crossPulse 2.4s ease-in-out infinite; } .hero-identity b::before,.hero-identity b::after { content:''; position:absolute; top:50%; width:18px; height:1px; background:linear-gradient(90deg,transparent,#818cf8); } .hero-identity b::before { right:100%; } .hero-identity b::after { left:100%; transform:rotate(180deg); } .hero-identity i { color:#bef264; font-size:1.65rem; font-style:normal; animation:dotBlink 1.4s steps(2,end) infinite; } @keyframes crossPulse { 50% { transform:rotate(180deg) scale(1.14); box-shadow:0 0 0 9px rgba(79,70,229,.06),0 0 30px rgba(124,58,237,.56); } } @keyframes identityLift { 50% { transform:translateY(-3px); color:#3730a3; } } @keyframes dotBlink { 50% { opacity:.2; transform:translateY(-3px); } }
-        .portfolio-intro { position:fixed; z-index:100; inset:0; display:grid; place-content:center; justify-items:center; overflow:hidden; color:#fff; background:radial-gradient(circle at 50% 42%,#263d83 0,transparent 25%),#0b1120; transition:opacity .75s ease,visibility .75s ease; } .portfolio-intro::before,.portfolio-intro::after { content:''; position:absolute; width:70vmax; aspect-ratio:1; border:1px solid rgba(129,140,248,.25); border-radius:50%; animation:introHalo 6s linear infinite; } .portfolio-intro::after { width:44vmax; border-color:rgba(190,242,100,.2); animation-direction:reverse; animation-duration:4s; } .portfolio-intro.is-done { opacity:0; visibility:hidden; pointer-events:none; } .intro-skip { position:absolute; top:28px; right:32px; z-index:2; padding:9px 13px; border:1px solid rgba(255,255,255,.24); border-radius:99px; color:#dbeafe; background:rgba(255,255,255,.05); font:500 .62rem var(--mono); cursor:pointer; } .intro-core { width:160px; height:160px; display:grid; place-items:center; position:relative; } .intro-core b { z-index:2; display:grid; place-items:center; width:76px; height:76px; border-radius:22px; color:#111827; background:#bef264; box-shadow:0 0 0 13px rgba(190,242,100,.08),0 0 50px rgba(190,242,100,.5); font:800 1.2rem var(--mono); animation:introCore 1.5s cubic-bezier(.2,.8,.2,1) infinite; } .intro-ring { position:absolute; inset:4px; border:1px solid #818cf8; border-radius:50%; animation:spin 3.5s linear infinite; } .intro-ring::after { content:''; position:absolute; top:10px; left:50%; width:9px; height:9px; border-radius:50%; background:#bef264; box-shadow:0 0 15px #bef264; } .ring-b { inset:30px; border-color:#bef264; animation-direction:reverse; animation-duration:2.2s; } .intro-particle { position:absolute; width:6px; height:6px; border-radius:50%; background:#f0abfc; box-shadow:0 0 14px #f0abfc; animation:introParticle 1.8s ease-in-out infinite; } .particle-a { top:5px; right:18px; } .particle-b { bottom:12px; left:0; animation-delay:-.6s; background:#7dd3fc; box-shadow:0 0 14px #7dd3fc; } .particle-c { right:-5px; bottom:35px; animation-delay:-1.1s; } .intro-kicker { margin-top:30px; color:#bef264; text-transform:uppercase; letter-spacing:.2em; font:500 .64rem var(--mono); animation:introText .7s ease both .2s; } .portfolio-intro h1 { margin:7px 0; font-size:clamp(2.6rem,7vw,5.4rem); animation:introText .7s ease both .35s; } .portfolio-intro h1 span { color:#a5b4fc; } .intro-status { color:#b9c7df; font:500 .72rem var(--mono); letter-spacing:.08em; animation:introText .7s ease both .5s; } .intro-status i { display:inline-block; width:45px; height:2px; margin-left:7px; vertical-align:middle; background:#bef264; animation:introLine 1s ease-in-out infinite; } @keyframes introHalo { to { transform:rotate(360deg) scale(1.06); } } @keyframes introCore { 50% { transform:rotate(10deg) scale(1.08); } } @keyframes introParticle { 50% { transform:translateY(-17px) scale(1.6); opacity:.35; } } @keyframes introText { from { transform:translateY(20px); opacity:0; } } @keyframes introLine { 50% { transform:scaleX(.35); transform-origin:left; } } @media (prefers-reduced-motion:reduce) { .portfolio-intro { transition:none; } }
+        .portfolio-intro { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; overflow:hidden; color:#fff; background:radial-gradient(circle at 50% 42%,#263d83 0,transparent 25%),#0b1120; transition:opacity .75s ease,visibility .75s ease; } .portfolio-intro::before,.portfolio-intro::after { content:''; position:absolute; width:70vmax; aspect-ratio:1; border:1px solid rgba(129,140,248,.25); border-radius:50%; animation:introHalo 6s linear infinite; } .portfolio-intro::after { width:44vmax; border-color:rgba(190,242,100,.2); animation-direction:reverse; animation-duration:4s; } .portfolio-intro.is-done { opacity:0; visibility:hidden; pointer-events:none; } .intro-skip { position:absolute; top:28px; right:32px; z-index:2; padding:9px 13px; border:1px solid rgba(255,255,255,.24); border-radius:99px; color:#dbeafe; background:rgba(255,255,255,.05); font:500 .62rem var(--mono); cursor:pointer; } .intro-core { width:160px; height:160px; display:grid; place-items:center; position:relative; } .intro-core b { z-index:2; display:grid; place-items:center; width:76px; height:76px; border-radius:22px; color:#111827; background:#bef264; box-shadow:0 0 0 13px rgba(190,242,100,.08),0 0 50px rgba(190,242,100,.5); font:800 1.2rem var(--mono); animation:introCore 1.5s cubic-bezier(.2,.8,.2,1) infinite; } .intro-ring { position:absolute; inset:4px; border:1px solid #818cf8; border-radius:50%; animation:spin 3.5s linear infinite; } .intro-ring::after { content:''; position:absolute; top:10px; left:50%; width:9px; height:9px; border-radius:50%; background:#bef264; box-shadow:0 0 15px #bef264; } .ring-b { inset:30px; border-color:#bef264; animation-direction:reverse; animation-duration:2.2s; } .intro-particle { position:absolute; width:6px; height:6px; border-radius:50%; background:#f0abfc; box-shadow:0 0 14px #f0abfc; animation:introParticle 1.8s ease-in-out infinite; } .particle-a { top:5px; right:18px; } .particle-b { bottom:12px; left:0; animation-delay:-.6s; background:#7dd3fc; box-shadow:0 0 14px #7dd3fc; } .particle-c { right:-5px; bottom:35px; animation-delay:-1.1s; } .intro-kicker { margin-top:30px; color:#bef264; text-transform:uppercase; letter-spacing:.2em; font:500 .64rem var(--mono); animation:introText .7s ease both .2s; } .portfolio-intro h1 { margin:7px 0; font-size:clamp(2.6rem,7vw,5.4rem); animation:introText .7s ease both .35s; } .portfolio-intro h1 span { color:#a5b4fc; } .intro-status { color:#b9c7df; font:500 .72rem var(--mono); letter-spacing:.08em; animation:introText .7s ease both .5s; } .intro-status i { display:inline-block; width:45px; height:2px; margin-left:7px; vertical-align:middle; background:#bef264; animation:introLine 1s ease-in-out infinite; } @keyframes introHalo { to { transform:rotate(360deg) scale(1.06); } } @keyframes introCore { 50% { transform:rotate(10deg) scale(1.08); } } @keyframes introParticle { 50% { transform:translateY(-17px) scale(1.6); opacity:.35; } } @keyframes introText { from { transform:translateY(20px); opacity:0; } } @keyframes introLine { 50% { transform:scaleX(.35); transform-origin:left; } } @media (prefers-reduced-motion:reduce) { .portfolio-intro { transition:none; } }
         .portfolio-intro h1 { width:fit-content; max-width:none; white-space:nowrap; font-size:clamp(1.45rem,6vw,5.4rem); letter-spacing:-.04em; } #intro-name { word-spacing:.45em; letter-spacing:-.015em; } #intro-name::after { content:'_'; display:inline-block; margin-left:5px; color:#bef264; animation:blink .75s steps(2,end) infinite; }
+
+        /* Custom AI Vision Reticle Cursor (Desktop Fine Pointer Only) */
+        @media (pointer: fine) {
+            body.has-custom-cursor,
+            body.has-custom-cursor a,
+            body.has-custom-cursor button,
+            body.has-custom-cursor .cert-card,
+            body.has-custom-cursor .project-card,
+            body.has-custom-cursor input,
+            body.has-custom-cursor textarea {
+                cursor: none !important;
+            }
+        }
+
+        .ai-cursor,
+        .ai-cursor-core {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            will-change: transform;
+        }
+
+        body.has-custom-cursor .ai-cursor,
+        body.has-custom-cursor .ai-cursor-core {
+            opacity: 1;
+        }
+
+        body.cursor-hidden .ai-cursor,
+        body.cursor-hidden .ai-cursor-core {
+            opacity: 0 !important;
+        }
+
+        /* Instant center dot */
+        .ai-cursor-core {
+            width: 7px;
+            height: 7px;
+            margin: -3.5px 0 0 -3.5px;
+            border-radius: 50%;
+            background: #bef264;
+            box-shadow: 0 0 12px #bef264, 0 0 4px #0f172a;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        /* Lagging vision reticle ring */
+        .ai-cursor {
+            width: 38px;
+            height: 38px;
+            margin: -19px 0 0 -19px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(124, 58, 237, 0.75);
+            background: rgba(190, 242, 100, 0.08);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.22);
+            display: grid;
+            place-items: center;
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-radius 0.28s ease,
+                        border-color 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .ai-cursor::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px dashed rgba(190, 242, 100, 0.7);
+            animation: cursorReticleSpin 7s linear infinite;
+        }
+
+        .ai-cursor-tag {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #0f172a;
+            border: 1px solid rgba(190, 242, 100, 0.65);
+            color: #bef264;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Hover Morph State */
+        .ai-cursor.is-hover {
+            width: 56px;
+            height: 56px;
+            margin: -28px 0 0 -28px;
+            border-radius: 50%;
+            border-color: #bef264;
+            background: rgba(124, 58, 237, 0.16);
+            box-shadow: 0 0 26px rgba(190, 242, 100, 0.35);
+        }
+
+        .ai-cursor.is-hover .ai-cursor-tag {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .ai-cursor-core.is-hover {
+            background: #7c3aed;
+            box-shadow: 0 0 12px #7c3aed;
+        }
+
+        /* Continuous Click Combo & Multi-Layer Pulse Animations */
+        .ai-cursor.is-punching {
+            transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(0.76) !important;
+            border-color: #bef264;
+            background: rgba(190, 242, 100, 0.24);
+        }
+
+        .ai-cursor-core.is-punching {
+            transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(1.9) !important;
+            background: #ffffff;
+            box-shadow: 0 0 18px #bef264, 0 0 28px #7c3aed;
+        }
+
+        .ai-cursor-combo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #0b1120;
+            background: #bef264;
+            border: 1px solid #ffffff;
+            padding: 3px 8px;
+            border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(190, 242, 100, 0.45);
+            opacity: 0;
+            transform: translate3d(0, 0, 0) scale(0.7);
+            transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+        }
+
+        .ai-cursor-combo.is-visible {
+            opacity: 1;
+        }
+
+        .ai-cursor-combo.is-overdrive {
+            background: #7c3aed;
+            color: #f8fafc;
+            border-color: #bef264;
+            box-shadow: 0 8px 26px rgba(124, 58, 237, 0.55);
+        }
+
+        .ai-click-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--ring-size, 18px);
+            height: var(--ring-size, 18px);
+            margin: calc(var(--ring-size, 18px) / -2) 0 0 calc(var(--ring-size, 18px) / -2);
+            border-radius: 50%;
+            border: 2px solid var(--ring-color, #bef264);
+            box-shadow: 0 0 16px var(--ring-glow, rgba(190, 242, 100, 0.55));
+            pointer-events: none;
+            z-index: 9998;
+            animation: comboRingExpand var(--ring-dur, 0.55s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .ai-click-spark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            margin: -3px 0 0 -3px;
+            border-radius: 50%;
+            background: var(--spark-color, #bef264);
+            box-shadow: 0 0 10px var(--spark-color, #bef264);
+            pointer-events: none;
+            z-index: 9999;
+            animation: comboSparkBurst 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Burst Finisher Blast on Stop */
+        .ai-burst-wave {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 34px;
+            height: 34px;
+            margin: -17px 0 0 -17px;
+            border-radius: 50%;
+            border: 3px solid var(--wave-color, #bef264);
+            background: radial-gradient(circle, rgba(190, 242, 100, 0.24) 0%, rgba(124, 58, 237, 0.14) 55%, transparent 72%);
+            box-shadow: 0 0 28px var(--wave-glow, rgba(190, 242, 100, 0.75)), inset 0 0 18px rgba(168, 85, 247, 0.45);
+            pointer-events: none;
+            z-index: 9998;
+            animation: burstFinisherWave 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .ai-burst-shard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 4px;
+            margin: -2px 0 0 -5px;
+            border-radius: 999px;
+            background: var(--shard-color, #bef264);
+            box-shadow: 0 0 12px var(--shard-color, #bef264);
+            pointer-events: none;
+            z-index: 9999;
+            animation: burstFinisherShard 0.68s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+        }
+
+        .ai-burst-callout {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #7c3aed, #0f172a);
+            border: 1.5px solid #bef264;
+            color: #bef264;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            box-shadow: 0 10px 28px rgba(124, 58, 237, 0.55);
+            pointer-events: none;
+            z-index: 10001;
+            animation: burstCalloutPop 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cursorReticleSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes comboRingExpand {
+            0% {
+                opacity: 0.95;
+                transform: translate3d(var(--x), var(--y), 0) scale(0.45);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--x), var(--y), 0) scale(var(--ring-scale, 4.4));
+            }
+        }
+
+        @keyframes comboSparkBurst {
+            0% {
+                opacity: 1;
+                transform: translate3d(var(--x), var(--y), 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)), 0) scale(0.15);
+            }
+        }
+
+        @keyframes burstFinisherWave {
+            0% {
+                opacity: 1;
+                transform: translate3d(var(--x), var(--y), 0) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--x), var(--y), 0) scale(var(--wave-scale, 8.5));
+            }
+        }
+
+        @keyframes burstFinisherShard {
+            0% {
+                opacity: 1;
+                transform: translate3d(var(--x), var(--y), 0) rotate(var(--rot, 0deg)) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)), 0) rotate(calc(var(--rot, 0deg) + 140deg)) scale(0.2);
+            }
+        }
+
+        @keyframes burstCalloutPop {
+            0% {
+                opacity: 0;
+                transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 18px), 0) scale(0.6);
+            }
+            25% {
+                opacity: 1;
+                transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 44px), 0) scale(1.12);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 74px), 0) scale(0.92);
+            }
+        }
+
+        @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+            .ai-cursor,
+            .ai-cursor-core,
+            .ai-cursor-combo,
+            .ai-click-ring,
+            .ai-click-spark,
+            .ai-burst-wave,
+            .ai-burst-shard,
+            .ai-burst-callout {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
+    <canvas id="bgJobHuntCanvas" aria-hidden="true"></canvas>
+    <div class="job-hunt-hud" id="jobHuntHud" aria-hidden="true">
+        <i></i>
+        <span>HIRED ROLES:</span>
+        <strong id="jobHiredCount">0</strong>
+    </div>
+
     <div class="portfolio-intro" role="dialog" aria-label="Portfolio introduction">
         <button class="intro-skip" type="button">Skip intro</button>
         <div class="intro-core" aria-hidden="true"><i class="intro-ring ring-a"></i><i class="intro-ring ring-b"></i><i class="intro-particle particle-a"></i><i class="intro-particle particle-b"></i><i class="intro-particle particle-c"></i><b>PP</b></div>
@@ -702,6 +1142,11 @@
     </div>
     <div class="page-glow glow-one" aria-hidden="true"></div>
     <div class="page-glow glow-two" aria-hidden="true"></div>
+    <div class="ai-cursor" id="aiCursor" aria-hidden="true">
+        <span class="ai-cursor-tag" id="aiCursorTag">VIEW</span>
+    </div>
+    <div class="ai-cursor-core" id="aiCursorCore" aria-hidden="true"></div>
+    <div class="ai-cursor-combo" id="aiCursorCombo" aria-hidden="true">x1</div>
 
     <header class="site-header">
         <div class="container nav-wrap">
@@ -996,7 +1441,7 @@
             </div>
         </section>
 
-       <!-- Certifications Section (8 files in assets/certificates/, sorted newest to oldest) -->
+        <!-- Certifications Section (8 files in assets/certificates/, sorted newest to oldest) -->
         <section id="certifications" class="section certifications-section">
             <div class="container">
                 <div class="section-top reveal">
@@ -1254,6 +1699,258 @@
     <footer><div class="container footer-wrap"><a class="logo" href="#home"><span>PP</span> Parshva Panchal</a><p>© <span id="year"></span> Built with intention.</p><div class="social-links"><a href="https://linkedin.com/in/parshvap1" aria-label="Contact me on LinkedIn">in</a><a href="https://github.com/parshva7" aria-label="Contact me on GitHub">gh</a></div></div></footer>
     <script>
         (function () {
+            // 1. Whole-Portfolio Fast-Moving Job Catcher Game (Fresh run every load)
+            const bgCanvas = document.getElementById('bgJobHuntCanvas');
+            const hiredCountEl = document.getElementById('jobHiredCount');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const roleCatalog = [
+                { title: 'AI / ML Engineer', badge: 'VISION · YOLO', accent: '#65a30d', fill: 'rgba(190, 242, 100, 0.24)' },
+                { title: 'Computer Vision Dev', badge: 'OPENCV · EDGE', accent: '#7c3aed', fill: 'rgba(139, 92, 246, 0.14)' },
+                { title: 'Agentic AI Architect', badge: 'LLM · TOOLS', accent: '#0284c7', fill: 'rgba(56, 189, 248, 0.16)' },
+                { title: 'Full-Stack AI Builder', badge: 'REACT · API', accent: '#4f46e5', fill: 'rgba(99, 102, 241, 0.14)' },
+                { title: 'Data Analytics Lead', badge: 'SQL · VIZ', accent: '#0d9488', fill: 'rgba(45, 212, 191, 0.15)' },
+                { title: 'Applied ML Intern', badge: 'CPGS · ANPR', accent: '#9333ea', fill: 'rgba(192, 132, 252, 0.16)' },
+                { title: 'Automation AI Eng', badge: 'QC · 90° RIG', accent: '#4d7c0f', fill: 'rgba(163, 230, 53, 0.2)' },
+                { title: 'ML & Data Engineer', badge: 'XGB · OCR', accent: '#6d28d9', fill: 'rgba(167, 139, 250, 0.16)' }
+            ];
+
+            let catchJobAtPoint = null;
+
+            if (bgCanvas && !reducedMotion) {
+                const ctx = bgCanvas.getContext('2d');
+                let width = 0;
+                let height = 0;
+                let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                const randRange = (min, max) => min + Math.random() * (max - min);
+                const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+                const shuffle = (arr) => {
+                    const copy = arr.slice();
+                    for (let i = copy.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [copy[i], copy[j]] = [copy[j], copy[i]];
+                    }
+                    return copy;
+                };
+
+                let jobs = [];
+                let hitRings = [];
+                let hiredTotal = 0;
+                let lastTime = performance.now();
+                let roleDeck = shuffle(roleCatalog);
+
+                function nextRoleSpec() {
+                    if (roleDeck.length === 0) roleDeck = shuffle(roleCatalog);
+                    return roleDeck.pop();
+                }
+
+                function spawnJob(existingTitle) {
+                    const spec = nextRoleSpec();
+                    const title = existingTitle || spec.title;
+                    const fromLeft = Math.random() > 0.5;
+                    const speed = randRange(165, 285);
+                    const vyDir = Math.random() > 0.5 ? 1 : -1;
+                    const vy = randRange(55, 135) * vyDir;
+                    const topSafe = 86;
+                    const bottomSafe = Math.max(topSafe + 80, height - 72);
+
+                    return {
+                        title,
+                        badge: spec.badge,
+                        accent: spec.accent,
+                        fill: spec.fill,
+                        x: fromLeft ? randRange(-140, width * 0.35) : randRange(width * 0.65, width + 140),
+                        y: randRange(topSafe, bottomSafe),
+                        vx: (fromLeft ? 1 : -1) * speed,
+                        vy,
+                        w: Math.min(210, Math.max(156, title.length * 9.2 + 34)),
+                        h: 44,
+                        wobblePhase: randRange(0, Math.PI * 2),
+                        wobbleAmp: randRange(14, 34),
+                        trail: []
+                    };
+                }
+
+                function initJobs() {
+                    const count = width < 640 ? 4 : 6;
+                    jobs = Array.from({ length: count }, () => spawnJob());
+                    hitRings = [];
+                }
+
+                function resizeCanvas() {
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    bgCanvas.width = Math.floor(width * dpr);
+                    bgCanvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    if (jobs.length === 0) initJobs();
+                }
+
+                function showHiredToast(x, y, jobTitle) {
+                    const toast = document.createElement('div');
+                    toast.className = 'job-hired-toast';
+                    const clampedX = Math.max(130, Math.min(window.innerWidth - 130, x));
+                    const clampedY = Math.max(85, Math.min(window.innerHeight - 50, y));
+                    toast.style.setProperty('--tx', `${clampedX}px`);
+                    toast.style.setProperty('--ty', `${clampedY}px`);
+                    toast.innerHTML = `<span>ROLE LOCKED</span>Congrats, you're hired as ${jobTitle}!`;
+                    document.body.appendChild(toast);
+                    toast.addEventListener('animationend', () => toast.remove());
+                }
+
+                catchJobAtPoint = function (clientX, clientY) {
+                    let bestIdx = -1;
+                    let bestDist = 72;
+
+                    for (let i = 0; i < jobs.length; i++) {
+                        const j = jobs[i];
+                        const cx = j.x;
+                        const cy = j.y;
+                        const insideX = Math.abs(clientX - cx) <= j.w * 0.58;
+                        const insideY = Math.abs(clientY - cy) <= j.h * 0.72;
+                        const dist = Math.hypot(clientX - cx, clientY - cy);
+
+                        if ((insideX && insideY) || dist < bestDist) {
+                            bestDist = dist;
+                            bestIdx = i;
+                        }
+                    }
+
+                    if (bestIdx !== -1) {
+                        const caught = jobs[bestIdx];
+                        hiredTotal += 1;
+                        if (hiredCountEl) hiredCountEl.textContent = String(hiredTotal);
+
+                        hitRings.push({
+                            x: caught.x,
+                            y: caught.y,
+                            r: 12,
+                            maxR: 92,
+                            alpha: 0.95,
+                            color: caught.accent
+                        });
+
+                        showHiredToast(clientX, clientY, caught.title);
+                        jobs[bestIdx] = spawnJob();
+                        return true;
+                    }
+                    return false;
+                };
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                function updateJobs(dt) {
+                    const topSafe = 78;
+                    const bottomSafe = Math.max(topSafe + 70, height - 64);
+
+                    jobs.forEach((j) => {
+                        j.trail.push({ x: j.x, y: j.y });
+                        if (j.trail.length > 9) j.trail.shift();
+
+                        j.wobblePhase += dt * 4.4;
+                        j.x += j.vx * dt;
+                        j.y += (j.vy + Math.cos(j.wobblePhase) * j.wobbleAmp) * dt;
+
+                        if (j.y < topSafe) {
+                            j.y = topSafe;
+                            j.vy = Math.abs(j.vy);
+                        } else if (j.y > bottomSafe) {
+                            j.y = bottomSafe;
+                            j.vy = -Math.abs(j.vy);
+                        }
+
+                        const pad = j.w + 90;
+                        if (j.vx > 0 && j.x > width + pad) {
+                            Object.assign(j, spawnJob(j.title), { x: -pad * 0.6 });
+                        } else if (j.vx < 0 && j.x < -pad) {
+                            Object.assign(j, spawnJob(j.title), { x: width + pad * 0.6 });
+                        }
+                    });
+
+                    for (let i = hitRings.length - 1; i >= 0; i--) {
+                        const hr = hitRings[i];
+                        hr.r += dt * 150;
+                        hr.alpha -= dt * 1.45;
+                        if (hr.alpha <= 0 || hr.r >= hr.maxR) {
+                            hitRings.splice(i, 1);
+                        }
+                    }
+                }
+
+                function drawJobs() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    jobs.forEach((j) => {
+                        // Motion streak
+                        if (j.trail.length > 1) {
+                            ctx.save();
+                            ctx.beginPath();
+                            j.trail.forEach((pt, idx) => {
+                                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                                else ctx.lineTo(pt.x, pt.y);
+                            });
+                            ctx.strokeStyle = j.accent;
+                            ctx.globalAlpha = 0.22;
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+
+                        const left = j.x - j.w * 0.5;
+                        const top = j.y - j.h * 0.5;
+
+                        ctx.save();
+                        ctx.fillStyle = j.fill;
+                        ctx.strokeStyle = j.accent;
+                        ctx.lineWidth = 1.4;
+                        ctx.beginPath();
+                        ctx.roundRect(left, top, j.w, j.h, 11);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Corner reticle ticks
+                        ctx.fillStyle = j.accent;
+                        ctx.fillRect(left - 2, top - 2, 6, 2);
+                        ctx.fillRect(left - 2, top - 2, 2, 6);
+                        ctx.fillRect(left + j.w - 4, top + j.h, 6, 2);
+                        ctx.fillRect(left + j.w + 2, top + j.h - 4, 2, 6);
+
+                        ctx.font = '500 9px "DM Mono", monospace';
+                        ctx.fillStyle = j.accent;
+                        ctx.fillText(j.badge, left + 10, top + 14);
+
+                        ctx.font = '700 11.5px "Manrope", sans-serif';
+                        ctx.fillStyle = '#0f172a';
+                        ctx.fillText(j.title, left + 10, top + 31);
+                        ctx.restore();
+                    });
+
+                    hitRings.forEach((hr) => {
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, hr.alpha);
+                        ctx.strokeStyle = hr.color;
+                        ctx.lineWidth = 2.6;
+                        ctx.beginPath();
+                        ctx.arc(hr.x, hr.y, hr.r, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+                }
+
+                function loop(now) {
+                    const dt = Math.min(0.05, (now - lastTime) / 1000);
+                    lastTime = now;
+                    updateJobs(dt);
+                    drawJobs();
+                    requestAnimationFrame(loop);
+                }
+                requestAnimationFrame(loop);
+            }
+
+            // 2. Experience Work Showcase Modals
             function setupShowcaseModal(config) {
                 const modal = document.getElementById(config.modalId);
                 const openBtn = document.getElementById(config.openBtnId);
@@ -1473,6 +2170,237 @@
                 if (e.key === 'ArrowRight') openModal.next();
                 if (e.key === 'ArrowLeft') openModal.prev();
             });
+
+            // 3. Custom AI Vision Reticle Cursor + Continuous Rapid-Click Combo + Burst Finisher Blast
+            const cursorOuter = document.getElementById('aiCursor');
+            const cursorCore = document.getElementById('aiCursorCore');
+            const cursorTag = document.getElementById('aiCursorTag');
+            const cursorCombo = document.getElementById('aiCursorCombo');
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+            function spawnClickBurst(x, y, streak) {
+                const isHighStreak = streak >= 4;
+                const ringCount = Math.min(3, 1 + Math.floor((streak - 1) / 2));
+
+                for (let r = 0; r < ringCount; r++) {
+                    const ring = document.createElement('span');
+                    ring.className = 'ai-click-ring';
+                    const size = 18 + r * 8;
+                    const scale = 3.6 + Math.min(3.2, streak * 0.35) + r * 0.9;
+                    const dur = Math.max(0.38, 0.62 - streak * 0.025) + r * 0.08;
+                    const useViolet = isHighStreak && r % 2 === 1;
+
+                    ring.style.setProperty('--x', `${x}px`);
+                    ring.style.setProperty('--y', `${y}px`);
+                    ring.style.setProperty('--ring-size', `${size}px`);
+                    ring.style.setProperty('--ring-scale', scale.toFixed(2));
+                    ring.style.setProperty('--ring-dur', `${dur.toFixed(2)}s`);
+                    ring.style.setProperty('--ring-color', useViolet ? '#a855f7' : '#bef264');
+                    ring.style.setProperty('--ring-glow', useViolet ? 'rgba(168, 85, 247, 0.65)' : 'rgba(190, 242, 100, 0.6)');
+
+                    document.body.appendChild(ring);
+                    ring.addEventListener('animationend', () => ring.remove());
+                }
+
+                const sparkTotal = Math.min(14, 5 + streak * 2);
+                const palette = ['#bef264', '#a855f7', '#38bdf8', '#f0abfc'];
+
+                for (let i = 0; i < sparkTotal; i++) {
+                    const spark = document.createElement('span');
+                    spark.className = 'ai-click-spark';
+                    const angle = (Math.PI * 2 * i) / sparkTotal + streak * 0.25;
+                    const dist = 28 + Math.min(65, streak * 6) + (i % 3) * 10;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist;
+
+                    spark.style.setProperty('--x', `${x}px`);
+                    spark.style.setProperty('--y', `${y}px`);
+                    spark.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+                    spark.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+                    spark.style.setProperty('--spark-color', palette[(i + streak) % palette.length]);
+
+                    document.body.appendChild(spark);
+                    spark.addEventListener('animationend', () => spark.remove());
+                }
+            }
+
+            function triggerBurstFinisher(x, y, finalStreak) {
+                const waveScale = Math.min(13, 7.5 + finalStreak * 0.45);
+                const colors = ['#bef264', '#a855f7', '#38bdf8', '#f0abfc', '#ffffff'];
+
+                for (let w = 0; w < 2; w++) {
+                    const wave = document.createElement('span');
+                    wave.className = 'ai-burst-wave';
+                    wave.style.setProperty('--x', `${x}px`);
+                    wave.style.setProperty('--y', `${y}px`);
+                    wave.style.setProperty('--wave-scale', (waveScale + w * 2.2).toFixed(2));
+                    wave.style.setProperty('--wave-color', w === 0 ? '#bef264' : '#a855f7');
+                    wave.style.setProperty('--wave-glow', w === 0 ? 'rgba(190, 242, 100, 0.8)' : 'rgba(168, 85, 247, 0.75)');
+                    document.body.appendChild(wave);
+                    wave.addEventListener('animationend', () => wave.remove());
+                }
+
+                const shardCount = Math.min(24, 14 + finalStreak);
+                for (let s = 0; s < shardCount; s++) {
+                    const shard = document.createElement('span');
+                    shard.className = 'ai-burst-shard';
+                    const angle = (Math.PI * 2 * s) / shardCount;
+                    const dist = 75 + (s % 4) * 24 + Math.min(50, finalStreak * 3);
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist;
+                    const deg = (angle * 180) / Math.PI;
+
+                    shard.style.setProperty('--x', `${x}px`);
+                    shard.style.setProperty('--y', `${y}px`);
+                    shard.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+                    shard.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+                    shard.style.setProperty('--rot', `${deg.toFixed(1)}deg`);
+                    shard.style.setProperty('--shard-color', colors[s % colors.length]);
+
+                    document.body.appendChild(shard);
+                    shard.addEventListener('animationend', () => shard.remove());
+                }
+
+                const callout = document.createElement('div');
+                callout.className = 'ai-burst-callout';
+                callout.textContent = `BLAST! x${finalStreak}`;
+                callout.style.setProperty('--x', `${x}px`);
+                callout.style.setProperty('--y', `${y}px`);
+                document.body.appendChild(callout);
+                callout.addEventListener('animationend', () => callout.remove());
+            }
+
+            if (!reducedMotion) {
+                document.addEventListener('mousedown', (e) => {
+                    if (e.target && e.target.tagName === 'IFRAME') return;
+                    if (typeof catchJobAtPoint === 'function') {
+                        const landed = catchJobAtPoint(e.clientX, e.clientY);
+                        if (landed) {
+                            spawnClickBurst(e.clientX, e.clientY, 5);
+                        }
+                    }
+                });
+            }
+
+            if (cursorOuter && cursorCore && isFinePointer) {
+                let mouseX = window.innerWidth / 2;
+                let mouseY = window.innerHeight / 2;
+                let lastClickX = mouseX;
+                let lastClickY = mouseY;
+                let ringX = mouseX;
+                let ringY = mouseY;
+                let activated = false;
+                let comboCount = 0;
+                let comboResetTimer = null;
+                let punchResetTimer = null;
+
+                function animateCursor() {
+                    ringX += (mouseX - ringX) * 0.18;
+                    ringY += (mouseY - ringY) * 0.18;
+                    cursorCore.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+                    cursorOuter.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+                    requestAnimationFrame(animateCursor);
+                }
+                requestAnimationFrame(animateCursor);
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    if (!activated) {
+                        activated = true;
+                        document.body.classList.add('has-custom-cursor');
+                    }
+
+                    const target = e.target;
+                    if (target && target.tagName === 'IFRAME') {
+                        document.body.classList.add('cursor-hidden');
+                        return;
+                    }
+                    document.body.classList.remove('cursor-hidden');
+
+                    const interactive = target && target.closest('a, button, .cert-card, .project-card, .experience-photo, input, textarea');
+                    if (interactive) {
+                        cursorOuter.classList.add('is-hover');
+                        cursorCore.classList.add('is-hover');
+
+                        if (interactive.classList.contains('cert-card')) {
+                            cursorTag.textContent = 'FLIP';
+                        } else if (interactive.classList.contains('project-card')) {
+                            cursorTag.textContent = 'EXPLORE';
+                        } else if (interactive.classList.contains('experience-photo')) {
+                            cursorTag.textContent = 'FRAME';
+                        } else if (interactive.tagName === 'INPUT' || interactive.tagName === 'TEXTAREA') {
+                            cursorTag.textContent = 'TYPE';
+                        } else {
+                            cursorTag.textContent = 'OPEN';
+                        }
+                    } else {
+                        cursorOuter.classList.remove('is-hover');
+                        cursorCore.classList.remove('is-hover');
+                    }
+                });
+
+                document.addEventListener('mouseleave', () => {
+                    document.body.classList.add('cursor-hidden');
+                });
+
+                document.addEventListener('mouseenter', () => {
+                    if (activated) document.body.classList.remove('cursor-hidden');
+                });
+
+                document.addEventListener('mousedown', (e) => {
+                    if (e.target && e.target.tagName === 'IFRAME') return;
+
+                    comboCount += 1;
+                    lastClickX = e.clientX;
+                    lastClickY = e.clientY;
+
+                    clearTimeout(comboResetTimer);
+                    clearTimeout(punchResetTimer);
+
+                    cursorCore.style.setProperty('--cx', `${mouseX}px`);
+                    cursorCore.style.setProperty('--cy', `${mouseY}px`);
+                    cursorOuter.style.setProperty('--rx', `${ringX}px`);
+                    cursorOuter.style.setProperty('--ry', `${ringY}px`);
+
+                    cursorCore.classList.remove('is-punching');
+                    cursorOuter.classList.remove('is-punching');
+                    void cursorCore.offsetWidth;
+                    cursorCore.classList.add('is-punching');
+                    cursorOuter.classList.add('is-punching');
+
+                    punchResetTimer = setTimeout(() => {
+                        cursorCore.classList.remove('is-punching');
+                        cursorOuter.classList.remove('is-punching');
+                    }, 140);
+
+                    const isBurst = comboCount >= 5;
+
+                    if (cursorCombo) {
+                        const jitterX = ((comboCount % 2 === 0 ? 1 : -1) * Math.min(10, comboCount * 1.5));
+                        cursorCombo.textContent = isBurst ? `x${comboCount} · BURST` : `x${comboCount}`;
+                        cursorCombo.classList.toggle('is-overdrive', isBurst);
+                        cursorCombo.classList.add('is-visible');
+                        cursorCombo.style.transform = `translate3d(${e.clientX + 16 + jitterX}px, ${e.clientY - 26 - Math.min(18, comboCount * 2)}px, 0) scale(${Math.min(1.28, 0.92 + comboCount * 0.04)})`;
+                    }
+
+                    spawnClickBurst(e.clientX, e.clientY, comboCount);
+
+                    comboResetTimer = setTimeout(() => {
+                        const stoppedStreak = comboCount;
+                        const wasBurstActive = stoppedStreak >= 5;
+                        comboCount = 0;
+
+                        if (cursorCombo) {
+                            cursorCombo.classList.remove('is-visible', 'is-overdrive');
+                        }
+
+                        if (wasBurstActive) {
+                            triggerBurstFinisher(lastClickX, lastClickY, stoppedStreak);
+                        }
+                    }, 650);
+                });
+            }
         })();
     </script>
     <script src="script.js"></script>
