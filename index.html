@@ -11,16 +11,220 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
  <style>
-        .experience-section .experience-layout {
-            align-items: start !important;
-        }
+      .experience-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
 
-        .experience-section .experience-heading {
-            align-self: start !important;
-            position: static !important;
-            top: auto !important;
-        }
- 
+.experience-row {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.experience-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-self: start;
+}
+
+@media (min-width: 801px) {
+    .experience-side--centered {
+        margin-top: 120px !important;
+    }
+}
+
+.experience-summary-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 34, 45, 0.12);
+    border-left: 4px solid #b8f12b;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(15, 34, 45, 0.06);
+}
+
+.summary-kicker {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: #0f222d;
+    background: rgba(184, 241, 43, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.metric-item strong {
+    display: block;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: #0f222d;
+    font-weight: 800;
+}
+
+.metric-item span {
+    display: block;
+    font-size: 0.78rem;
+    color: #5b6b76;
+    margin-top: 4px;
+    line-height: 1.35;
+}
+
+.story-anim-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 34, 45, 0.12);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(15, 34, 45, 0.06);
+}
+
+.story-anim-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: #475569;
+    margin-bottom: 14px;
+}
+
+.story-anim-pill {
+    background: rgba(184, 241, 43, 0.3);
+    color: #0f222d;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+.bay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.bay-tile {
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.25s ease;
+}
+
+.bay-tile strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.76rem;
+    color: #0f222d;
+}
+
+.bay-tile span {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.bay-tile.is-occupied {
+    background: #f7fee7;
+    border-color: #bef264;
+}
+
+.bay-tile.is-occupied span {
+    background: #bef264;
+    color: #1a2e05;
+}
+
+.bay-tile.is-free span {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.bay-tile.pulse-bay {
+    animation: bayPop 2.4s ease-in-out infinite;
+}
+
+.station-track {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.station-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 0.8rem;
+    color: #0f222d;
+    font-weight: 600;
+}
+
+.station-row i {
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    color: #3f6212;
+    background: #ecfccb;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.station-meter {
+    height: 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.station-meter span {
+    display: block;
+    height: 100%;
+    width: 45%;
+    background: linear-gradient(90deg, #84cc16, #bef264);
+    border-radius: 999px;
+    animation: meterSweep 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes bayPop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes meterSweep {
+    0% { width: 32%; }
+    100% { width: 100%; }
+}
+
+@media (max-width: 800px) {
+    .experience-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .experience-summary-card,
+    .story-anim-card {
+        display: none;
+    }
+}
+
       @media (max-width:520px) { .experience-card { padding:23px; box-shadow:9px 10px 0 #bef264; } .experience-title { align-items:flex-start; } .inspection-visual { width:100px; height:85px; flex-basis:100px; } .inspect-seat { top:32px; left:19px; } .experience-meta span:last-child { margin-left:0; } }
         .achievement-badge { position:relative; isolation:isolate; overflow:hidden; padding:17px 18px; border-color:rgba(253,224,71,.55); background:linear-gradient(110deg,rgba(120,53,15,.5),rgba(250,204,21,.13) 48%,rgba(30,41,59,.4)); box-shadow:inset 0 1px rgba(255,255,255,.09),0 10px 25px rgba(2,6,23,.18); } .achievement-badge::before { content:''; position:absolute; z-index:-1; top:-110%; bottom:-110%; width:34%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); transform:rotate(19deg); animation:achievementShine 4.2s ease-in-out infinite; } .achievement-medal { width:59px; height:59px; flex-basis:59px; background:conic-gradient(from 30deg,#fef3c7,#f59e0b,#fff7d6,#d97706,#fef3c7); color:#6b3400; box-shadow:0 0 0 1px #fde68a,0 8px 16px rgba(120,53,15,.5); animation:achievementFloat 3.2s ease-in-out infinite; } .achievement-medal::before { width:76px; height:76px; border-style:solid; border-color:rgba(253,224,71,.24); animation:achievementOrbit 5s linear infinite; } .achievement-medal::after { content:'✦'; position:absolute; top:-15px; right:-14px; color:#fef08a; font-size:1rem; text-shadow:0 0 12px #fde047; animation:achievementSpark 1.7s ease-in-out infinite; } .achievement-medal i { top:7px; left:50%; transform:translateX(-50%); padding:2px 5px; border-radius:4px; color:#7c2d12; background:rgba(255,255,255,.48); font-size:.48rem; letter-spacing:.06em; } .achievement-medal span { margin-top:13px; font-size:1.45rem; filter:drop-shadow(0 1px 0 #fef3c7); } .achievement-badge p { color:#fde68a; } .achievement-badge h4 { font-size:.94rem; } @keyframes achievementFloat { 50% { transform:translateY(-6px) rotate(5deg); } } @keyframes achievementOrbit { to { transform:rotate(360deg); } } @keyframes achievementSpark { 50% { transform:scale(1.6) rotate(45deg); opacity:.48; } } @keyframes achievementShine { 0%,55% { left:-45%; } 100% { left:125%; } }
         .education-section { background:linear-gradient(135deg,#fff7ed,#fffbeb 55%,#fef3c7); overflow:hidden; } .education-layout { display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:9%; } .education-visual { min-height:330px; display:grid; place-items:center; position:relative; } .knowledge-orbit { position:absolute; width:250px; aspect-ratio:1; border:1px dashed rgba(180,83,9,.38); border-radius:50%; animation:spin 16s linear infinite; } .knowledge-orbit i { position:absolute; top:13px; left:50%; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 16px #f59e0b; } .orbit-b { width:175px; border-style:solid; border-color:rgba(124,58,237,.28); animation-direction:reverse; animation-duration:10s; } .orbit-b i { background:#8b5cf6; box-shadow:0 0 16px #8b5cf6; } .graduation-cap { width:110px; height:92px; position:relative; z-index:1; animation:capFloat 3.4s ease-in-out infinite; } .graduation-cap b { position:absolute; top:18px; left:4px; width:102px; height:49px; background:#4c1d95; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); box-shadow:0 8px 14px rgba(76,29,149,.25); } .graduation-cap i { position:absolute; top:57px; left:35px; width:42px; height:22px; border-radius:0 0 16px 16px; background:#6d28d9; } .graduation-cap::after { content:''; position:absolute; top:40px; right:0; width:2px; height:41px; background:#f59e0b; transform:rotate(18deg); transform-origin:top; } .knowledge-label { position:absolute; bottom:20px; color:#92400e; font:600 .66rem var(--mono); letter-spacing:.17em; } .education-card { padding:35px; border:1px solid #fed7aa; border-radius:16px; background:rgba(255,255,255,.75); box-shadow:16px 18px 0 #fdba74; backdrop-filter:blur(10px); } .education-card h2 { margin:13px 0 28px; font-size:clamp(2rem,4vw,3.5rem); } .education-school { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 0; border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa; } .education-school h3 { font-size:1.1rem; } .education-school p,.education-degree { color:#8a5b35; font-size:.8rem; } .education-school > span { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:#fff; background:#7c3aed; font:600 .68rem var(--mono); animation:schoolBadge 2.5s ease-in-out infinite; } .education-degree { margin:20px 0; } .education-degree strong { color:#5b21b6; } .cgpa-meter { display:inline-flex; align-items:center; gap:7px; padding:11px 15px; border:1px solid #f3d4b1; border-radius:99px; background:#fff7ed; box-shadow:0 5px 14px rgba(180,83,9,.08); animation:cgpaFloat 3s ease-in-out infinite; } .cgpa-meter span { color:#92400e; font:500 .58rem var(--mono); text-transform:uppercase; letter-spacing:.08em; } .cgpa-meter strong { color:#7c3aed; font-size:1.65rem; letter-spacing:-.08em; } .cgpa-meter small { color:#9a7b5c; font:500 .65rem var(--mono); } .cgpa-meter em { color:#f59e0b; font-style:normal; animation:cgpaSpark 1.8s ease-in-out infinite; } @keyframes capFloat { 50% { transform:translateY(-13px) rotate(-4deg); } } @keyframes schoolBadge { 50% { transform:rotate(8deg) scale(1.08); } } @keyframes cgpaFloat { 50% { transform:translateY(-4px); box-shadow:0 8px 18px rgba(124,58,237,.16); } } @keyframes cgpaSpark { 50% { transform:scale(1.35) rotate(30deg); opacity:.45; } }
@@ -94,8 +298,9 @@
                     <h2>AI is my tool, Engineering is my work.</h2>
                 </div>
                 <div class="about-copy reveal reveal-delay">
-                    <p>Currently working as an Artificial Intelligence Engineer at Godrej Enterprises Group, contributing to automation and vision-based projects by developing AI and computer vision solutions for real-world applications. I work with Python, computer vision, Tableau, and payment gateway systems.</p>
-                    <p>I’m pursuing a Bachelor of Technology in Artificial Intelligence at Dwarkadas J. Sanghvi College of Engineering, combining academic knowledge with hands-on industry experience. I also hold certifications in Database Engineering and JS MERN Full Stack Development, building a strong foundation in software development and data systems.</p>
+                    <p>Currently working as an AI/ML Intern at Parkomate Solutions LLP, developing AI-driven solutions involving computer vision, automation, and smart parking technologies.</p>
+                    <p>Previously worked as an AI Engineering Intern at Godrej Enterprises Group, contributing to automation and vision-based projects.</p>
+                    <p>Pursuing a B.Tech in Artificial Intelligence &amp; Data Science at Dwarkadas J. Sanghvi College of Engineering. Certified in Database Engineering, with a strong interest in Machine Learning, Deep Learning, and developing practical AI solutions.</p>
                     <a href="#contact" class="text-link">Request my résumé <span>→</span></a>
                 </div>
             </div>
@@ -149,15 +354,65 @@
             </div>
         </section>
 <section id="experience" class="section experience-section">
-    <div class="container experience-layout">
-        <div class="experience-heading reveal">
-            <p class="eyebrow">03 — Experience</p>
-            <h2>Building quality into every frame.</h2>
-            <p>Applied AI work where real-time computer vision meets production reliability.</p>
-        </div>
+    <div class="container experience-rows">
+        <!-- Row 1: Parkomate -->
+        <div class="experience-row reveal">
+            <div class="experience-side">
+                <div class="experience-heading">
+                    <p class="eyebrow">03 — Experience</p>
+                    <h2>Building quality into every frame.</h2>
+                    <p>Applied AI work where real-time computer vision meets production reliability.</p>
+                </div>
 
-        <div class="experience-list">
-            <article class="experience-card reveal reveal-delay">
+                <div class="experience-summary-card">
+                    <span class="summary-kicker">PARKOMATE · IMPACT</span>
+                    <div class="summary-metrics">
+                        <div class="metric-item">
+                            <strong>99.2%</strong>
+                            <span>Bay detection recall</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>94.3%</strong>
+                            <span>Overall validation score</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>2W &amp; 4W</strong>
+                            <span>Real-time live feed tracking</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>CPGS + ANPR</strong>
+                            <span>End-to-end parking pipeline</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-anim-card" aria-label="Smart parking bay status preview">
+                    <div class="story-anim-head">
+                        <span>LIVE BAY GUIDANCE</span>
+                        <span class="story-anim-pill">YOLO · CPGS</span>
+                    </div>
+                    <div class="bay-grid">
+                        <div class="bay-tile is-occupied">
+                            <strong>BAY-01</strong>
+                            <span>OCCUPIED</span>
+                        </div>
+                        <div class="bay-tile is-free pulse-bay">
+                            <strong>BAY-02</strong>
+                            <span>OPEN</span>
+                        </div>
+                        <div class="bay-tile is-occupied">
+                            <strong>BAY-03</strong>
+                            <span>OCCUPIED</span>
+                        </div>
+                        <div class="bay-tile is-free">
+                            <strong>BAY-04</strong>
+                            <span>OPEN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <article class="experience-card">
                 <div class="experience-meta"><span class="live-dot"></span><span>Nov 2026 — Present</span><span>Thane</span></div>
                 <figure class="experience-photo">
                     <img src="parkomate.png" alt="Parkomate Solutions LLP office sign">
@@ -182,8 +437,53 @@
                     <span>Computer Vision</span>
                 </div>
             </article>
+        </div>
 
-            <article class="experience-card reveal reveal-delay">
+        <!-- Row 2: Godrej -->
+        <div class="experience-row reveal">
+            <div class="experience-side experience-side--centered">
+                <div class="experience-summary-card">
+                    <span class="summary-kicker">GODREJ INTERIO · IMPACT</span>
+                    <div class="summary-metrics">
+                        <div class="metric-item">
+                            <strong>100%</strong>
+                            <span>Manual inspection automated</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>80%</strong>
+                            <span>Faster inspection cycle time</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>16-Point</strong>
+                            <span>Reference &amp; staple verification</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>Top 3</strong>
+                            <span>AUTOMAX 2026 Runner-up</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-anim-card" aria-label="Chair seat inspection station flow">
+                    <div class="story-anim-head">
+                        <span>SEAT QC STATION</span>
+                        <span class="story-anim-pill">MULTI-VIEW</span>
+                    </div>
+                    <div class="station-track">
+                        <div class="station-row">
+                            <span>0° + 90° Seat Capture</span>
+                            <i>ACTIVE</i>
+                        </div>
+                        <div class="station-row">
+                            <span>Staple &amp; Edge Check</span>
+                            <i>VERIFIED</i>
+                        </div>
+                        <div class="station-meter"><span></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <article class="experience-card">
                 <div class="experience-meta"><span>Jun 2026 — Oct 2026</span><span>Mumbai</span></div>
                 <figure class="experience-photo">
                     <img src="interio-godrej.png" alt="Interio by Godrej manufacturing and OEC office sign">
