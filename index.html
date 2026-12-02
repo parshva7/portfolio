@@ -225,6 +225,287 @@
     }
 }
 
+/* Experience Work Showcase Buttons & Modals */
+.work-showcase-btn {
+    position: relative;
+    overflow: hidden;
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(190, 242, 100, 0.55);
+    background: linear-gradient(120deg, rgba(190, 242, 100, 0.18), rgba(56, 189, 248, 0.12));
+    color: #f8fafc;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(190, 242, 100, 0.16);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.work-showcase-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: translateX(-110%);
+    animation: btnSweep 3.4s ease-in-out infinite;
+}
+
+.work-showcase-btn:hover {
+    transform: translateY(-2px);
+    border-color: #bef264;
+    background: #bef264;
+    color: #0b1120;
+    box-shadow: 0 10px 28px rgba(190, 242, 100, 0.38);
+}
+
+.work-btn-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #bef264;
+    box-shadow: 0 0 10px #bef264;
+    animation: pulseBlink 1.5s infinite;
+}
+
+.work-showcase-btn:hover .work-btn-pulse {
+    background: #0b1120;
+    box-shadow: none;
+}
+
+@keyframes btnSweep {
+    0%, 60% { transform: translateX(-110%); }
+    100% { transform: translateX(130%); }
+}
+
+.work-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(5, 10, 20, 0.78);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.work-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.work-modal-dialog {
+    position: relative;
+    width: min(980px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 1px solid rgba(190, 242, 100, 0.35);
+    background: #0b1322;
+    color: #f1f5f9;
+    padding: 28px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transform: translateY(24px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.work-modal.is-open .work-modal-dialog {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.work-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.work-modal-header p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: #bef264;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.work-modal-header h3 {
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    color: #ffffff;
+}
+
+.work-modal-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.work-modal-close:hover {
+    background: #bef264;
+    color: #0b1322;
+    transform: rotate(90deg);
+}
+
+.work-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.work-tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.work-tab.is-active {
+    background: #bef264;
+    color: #0b1322;
+    border-color: #bef264;
+    font-weight: 700;
+}
+
+.work-stage-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.work-preview-box {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #060b14;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+}
+
+.work-preview-box img,
+.work-preview-box video {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    display: block;
+    animation: mediaFadeIn 0.35s ease;
+}
+
+@keyframes mediaFadeIn {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.work-step-info {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.work-step-info h4 {
+    font-size: 1.05rem;
+    color: #bef264;
+    margin-bottom: 8px;
+}
+
+.work-step-info p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.work-step-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.work-step-nav button {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 242, 100, 0.4);
+    background: rgba(190, 242, 100, 0.12);
+    color: #f8fafc;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.work-step-nav button:hover {
+    background: #bef264;
+    color: #0b1322;
+}
+
+.work-videos-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.work-video-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.work-video-card video {
+    width: 100%;
+    border-radius: 10px;
+    background: #000;
+    display: block;
+}
+
+.work-video-card span {
+    display: block;
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+@media (max-width: 800px) {
+    .work-stage-grid,
+    .work-videos-row {
+        grid-template-columns: 1fr;
+    }
+}
+
       @media (max-width:520px) { .experience-card { padding:23px; box-shadow:9px 10px 0 #bef264; } .experience-title { align-items:flex-start; } .inspection-visual { width:100px; height:85px; flex-basis:100px; } .inspect-seat { top:32px; left:19px; } .experience-meta span:last-child { margin-left:0; } }
         .achievement-badge { position:relative; isolation:isolate; overflow:hidden; padding:17px 18px; border-color:rgba(253,224,71,.55); background:linear-gradient(110deg,rgba(120,53,15,.5),rgba(250,204,21,.13) 48%,rgba(30,41,59,.4)); box-shadow:inset 0 1px rgba(255,255,255,.09),0 10px 25px rgba(2,6,23,.18); } .achievement-badge::before { content:''; position:absolute; z-index:-1; top:-110%; bottom:-110%; width:34%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); transform:rotate(19deg); animation:achievementShine 4.2s ease-in-out infinite; } .achievement-medal { width:59px; height:59px; flex-basis:59px; background:conic-gradient(from 30deg,#fef3c7,#f59e0b,#fff7d6,#d97706,#fef3c7); color:#6b3400; box-shadow:0 0 0 1px #fde68a,0 8px 16px rgba(120,53,15,.5); animation:achievementFloat 3.2s ease-in-out infinite; } .achievement-medal::before { width:76px; height:76px; border-style:solid; border-color:rgba(253,224,71,.24); animation:achievementOrbit 5s linear infinite; } .achievement-medal::after { content:'✦'; position:absolute; top:-15px; right:-14px; color:#fef08a; font-size:1rem; text-shadow:0 0 12px #fde047; animation:achievementSpark 1.7s ease-in-out infinite; } .achievement-medal i { top:7px; left:50%; transform:translateX(-50%); padding:2px 5px; border-radius:4px; color:#7c2d12; background:rgba(255,255,255,.48); font-size:.48rem; letter-spacing:.06em; } .achievement-medal span { margin-top:13px; font-size:1.45rem; filter:drop-shadow(0 1px 0 #fef3c7); } .achievement-badge p { color:#fde68a; } .achievement-badge h4 { font-size:.94rem; } @keyframes achievementFloat { 50% { transform:translateY(-6px) rotate(5deg); } } @keyframes achievementOrbit { to { transform:rotate(360deg); } } @keyframes achievementSpark { 50% { transform:scale(1.6) rotate(45deg); opacity:.48; } } @keyframes achievementShine { 0%,55% { left:-45%; } 100% { left:125%; } }
         .education-section { background:linear-gradient(135deg,#fff7ed,#fffbeb 55%,#fef3c7); overflow:hidden; } .education-layout { display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:9%; } .education-visual { min-height:330px; display:grid; place-items:center; position:relative; } .knowledge-orbit { position:absolute; width:250px; aspect-ratio:1; border:1px dashed rgba(180,83,9,.38); border-radius:50%; animation:spin 16s linear infinite; } .knowledge-orbit i { position:absolute; top:13px; left:50%; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 16px #f59e0b; } .orbit-b { width:175px; border-style:solid; border-color:rgba(124,58,237,.28); animation-direction:reverse; animation-duration:10s; } .orbit-b i { background:#8b5cf6; box-shadow:0 0 16px #8b5cf6; } .graduation-cap { width:110px; height:92px; position:relative; z-index:1; animation:capFloat 3.4s ease-in-out infinite; } .graduation-cap b { position:absolute; top:18px; left:4px; width:102px; height:49px; background:#4c1d95; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); box-shadow:0 8px 14px rgba(76,29,149,.25); } .graduation-cap i { position:absolute; top:57px; left:35px; width:42px; height:22px; border-radius:0 0 16px 16px; background:#6d28d9; } .graduation-cap::after { content:''; position:absolute; top:40px; right:0; width:2px; height:41px; background:#f59e0b; transform:rotate(18deg); transform-origin:top; } .knowledge-label { position:absolute; bottom:20px; color:#92400e; font:600 .66rem var(--mono); letter-spacing:.17em; } .education-card { padding:35px; border:1px solid #fed7aa; border-radius:16px; background:rgba(255,255,255,.75); box-shadow:16px 18px 0 #fdba74; backdrop-filter:blur(10px); } .education-card h2 { margin:13px 0 28px; font-size:clamp(2rem,4vw,3.5rem); } .education-school { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 0; border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa; } .education-school h3 { font-size:1.1rem; } .education-school p,.education-degree { color:#8a5b35; font-size:.8rem; } .education-school > span { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:#fff; background:#7c3aed; font:600 .68rem var(--mono); animation:schoolBadge 2.5s ease-in-out infinite; } .education-degree { margin:20px 0; } .education-degree strong { color:#5b21b6; } .cgpa-meter { display:inline-flex; align-items:center; gap:7px; padding:11px 15px; border:1px solid #f3d4b1; border-radius:99px; background:#fff7ed; box-shadow:0 5px 14px rgba(180,83,9,.08); animation:cgpaFloat 3s ease-in-out infinite; } .cgpa-meter span { color:#92400e; font:500 .58rem var(--mono); text-transform:uppercase; letter-spacing:.08em; } .cgpa-meter strong { color:#7c3aed; font-size:1.65rem; letter-spacing:-.08em; } .cgpa-meter small { color:#9a7b5c; font:500 .65rem var(--mono); } .cgpa-meter em { color:#f59e0b; font-style:normal; animation:cgpaSpark 1.8s ease-in-out infinite; } @keyframes capFloat { 50% { transform:translateY(-13px) rotate(-4deg); } } @keyframes schoolBadge { 50% { transform:rotate(8deg) scale(1.08); } } @keyframes cgpaFloat { 50% { transform:translateY(-4px); box-shadow:0 8px 18px rgba(124,58,237,.16); } } @keyframes cgpaSpark { 50% { transform:scale(1.35) rotate(30deg); opacity:.45; } }
@@ -436,6 +717,11 @@
                     <span>Camera PGS</span>
                     <span>Computer Vision</span>
                 </div>
+                <button type="button" class="work-showcase-btn" id="openParkomateWorkModal" aria-haspopup="dialog" aria-controls="parkomateWorkModal">
+                    <span class="work-btn-pulse" aria-hidden="true"></span>
+                    <span>See My Work · Bays, ANPR &amp; 2W</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
             </article>
         </div>
 
@@ -506,6 +792,11 @@
                     <span>Real-time Detection</span>
                     <span>Quality Automation</span>
                 </div>
+                <button type="button" class="work-showcase-btn" id="openGodrejWorkModal" aria-haspopup="dialog" aria-controls="godrejWorkModal">
+                    <span class="work-btn-pulse" aria-hidden="true"></span>
+                    <span>See My Work · UI, QR &amp; Videos</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
                 <div class="achievement-badge">
                     <div class="achievement-medal" aria-hidden="true"><i>TOP 3</i><span>★</span></div>
                     <div>
@@ -547,7 +838,245 @@
         </section>
     </main>
 
+    <!-- Parkomate Work Interactive Showcase Modal -->
+    <div class="work-modal" id="parkomateWorkModal" role="dialog" aria-modal="true" aria-labelledby="parkomateModalTitle" aria-hidden="true">
+        <div class="work-modal-dialog">
+            <div class="work-modal-header">
+                <div>
+                    <p>PARKOMATE SOLUTIONS LLP · CPGS &amp; ANPR VISION</p>
+                    <h3 id="parkomateModalTitle">Smart Parking Bay &amp; Vehicle Detection</h3>
+                </div>
+                <button type="button" class="work-modal-close" id="closeParkomateWorkModal" aria-label="Close modal">✕</button>
+            </div>
+
+            <div class="work-tabs" id="parkomateStepTabs"></div>
+
+            <div class="work-stage-grid">
+                <div class="work-preview-box">
+                    <img id="parkomateStepImg" src="assets/parkomate/1.png" alt="Parkomate parking detection step preview">
+                </div>
+                <div class="work-step-info">
+                    <h4 id="parkomateStepHeading">Frame 1 · 4W Bay &amp; ANPR</h4>
+                    <p id="parkomateStepDesc">Maps calibrated parking bay polygons on live IP camera feeds and reads vehicle number plates across occupied slots.</p>
+                    <div class="work-step-nav">
+                        <button type="button" id="parkomatePrevStep">← Prev</button>
+                        <button type="button" id="parkomateNextStep">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Godrej Work Interactive Showcase Modal -->
+    <div class="work-modal" id="godrejWorkModal" role="dialog" aria-modal="true" aria-labelledby="godrejModalTitle" aria-hidden="true">
+        <div class="work-modal-dialog">
+            <div class="work-modal-header">
+                <div>
+                    <p>GODREJ ENTERPRISES GROUP · CHAIR STAPLE INSPECTION</p>
+                    <h3 id="godrejModalTitle">Multi-View Vision &amp; QR Quality System</h3>
+                </div>
+                <button type="button" class="work-modal-close" id="closeGodrejWorkModal" aria-label="Close modal">✕</button>
+            </div>
+
+            <div class="work-tabs" id="godrejStepTabs"></div>
+
+            <div class="work-stage-grid">
+                <div class="work-preview-box">
+                    <img id="godrejStepImg" src="assets/godrej/1.png" alt="Chair staple inspection step preview">
+                </div>
+                <div class="work-step-info">
+                    <h4 id="godrejStepHeading">Step 1 · Recipe Selection</h4>
+                    <p id="godrejStepDesc">Select chair recipe (such as KROY) to load calibration parameters and verify fixture &amp; camera readiness.</p>
+                    <div class="work-step-nav">
+                        <button type="button" id="godrejPrevStep">← Prev</button>
+                        <button type="button" id="godrejNextStep">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-videos-row">
+                <div class="work-video-card">
+                    <video src="assets/godrej/2.mp4" controls preload="metadata" playsinline></video>
+                    <span>CLIP 01 · ROTARY FIXTURE &amp; SEAT HARDWARE</span>
+                </div>
+                <div class="work-video-card">
+                    <video src="assets/godrej/5.mp4" controls preload="metadata" playsinline></video>
+                    <span>CLIP 02 · PUSH-BUTTON 90° ROTATION &amp; LIVE UI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer><div class="container footer-wrap"><a class="logo" href="#home"><span>PP</span> Parshva Panchal</a><p>© <span id="year"></span> Built with intention.</p><div class="social-links"><a href="https://linkedin.com/in/parshvap1" aria-label="Contact me on LinkedIn">in</a><a href="https://github.com/parshva7" aria-label="Contact me on GitHub">gh</a></div></div></footer>
+    <script>
+        (function () {
+            function setupShowcaseModal(config) {
+                const modal = document.getElementById(config.modalId);
+                const openBtn = document.getElementById(config.openBtnId);
+                const closeBtn = document.getElementById(config.closeBtnId);
+                const tabsWrap = document.getElementById(config.tabsId);
+                const imgEl = document.getElementById(config.imgId);
+                const headingEl = document.getElementById(config.headingId);
+                const descEl = document.getElementById(config.descId);
+                const prevBtn = document.getElementById(config.prevId);
+                const nextBtn = document.getElementById(config.nextId);
+
+                if (!modal || !openBtn || !closeBtn) return null;
+
+                let currentIndex = 0;
+
+                function renderStep(index) {
+                    currentIndex = (index + config.steps.length) % config.steps.length;
+                    const step = config.steps[currentIndex];
+                    imgEl.src = step.src;
+                    imgEl.alt = step.title;
+                    headingEl.textContent = step.title;
+                    descEl.textContent = step.desc;
+
+                    Array.from(tabsWrap.children).forEach((btn, idx) => {
+                        btn.classList.toggle('is-active', idx === currentIndex);
+                    });
+                }
+
+                config.steps.forEach((step, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'work-tab' + (idx === 0 ? ' is-active' : '');
+                    btn.textContent = step.tab;
+                    btn.addEventListener('click', () => renderStep(idx));
+                    tabsWrap.appendChild(btn);
+                });
+
+                function openModal() {
+                    renderStep(0);
+                    modal.classList.add('is-open');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeModal() {
+                    modal.classList.remove('is-open');
+                    modal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = '';
+                    modal.querySelectorAll('video').forEach((vid) => vid.pause());
+                }
+
+                openBtn.addEventListener('click', openModal);
+                closeBtn.addEventListener('click', closeModal);
+                prevBtn.addEventListener('click', () => renderStep(currentIndex - 1));
+                nextBtn.addEventListener('click', () => renderStep(currentIndex + 1));
+
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+
+                return {
+                    isOpen: () => modal.classList.contains('is-open'),
+                    close: closeModal,
+                    next: () => renderStep(currentIndex + 1),
+                    prev: () => renderStep(currentIndex - 1)
+                };
+            }
+
+            const parkomateModal = setupShowcaseModal({
+                modalId: 'parkomateWorkModal',
+                openBtnId: 'openParkomateWorkModal',
+                closeBtnId: 'closeParkomateWorkModal',
+                tabsId: 'parkomateStepTabs',
+                imgId: 'parkomateStepImg',
+                headingId: 'parkomateStepHeading',
+                descId: 'parkomateStepDesc',
+                prevId: 'parkomatePrevStep',
+                nextId: 'parkomateNextStep',
+                steps: [
+                    {
+                        tab: '01 · 4W Bays & ANPR',
+                        src: 'assets/parkomate/1.png',
+                        title: 'Frame 1 · Four-Wheeler Bay & Plate Detection',
+                        desc: 'Tracks four-wheeler parking slots (FK211, FK210) on live IP camera feeds while extracting number plates for bay-level occupancy and ANPR logging.'
+                    },
+                    {
+                        tab: '02 · Multi-Bay ANPR',
+                        src: 'assets/parkomate/2.png',
+                        title: 'Frame 2 · Multi-Slot Occupancy & Plate Readout',
+                        desc: 'Monitors adjacent bays (FK209, FK208, FK207) under live indoor garage lighting with real-time license plate recognition.'
+                    },
+                    {
+                        tab: '03 · Two-Wheeler Count',
+                        src: 'assets/parkomate/3.png',
+                        title: 'Frame 3 · Two-Wheeler Detection & Counting',
+                        desc: 'Detects and counts two-wheelers across dense parking zones with live count overlays for parking guidance analytics.'
+                    }
+                ]
+            });
+
+            const godrejModal = setupShowcaseModal({
+                modalId: 'godrejWorkModal',
+                openBtnId: 'openGodrejWorkModal',
+                closeBtnId: 'closeGodrejWorkModal',
+                tabsId: 'godrejStepTabs',
+                imgId: 'godrejStepImg',
+                headingId: 'godrejStepHeading',
+                descId: 'godrejStepDesc',
+                prevId: 'godrejPrevStep',
+                nextId: 'godrejNextStep',
+                steps: [
+                    {
+                        tab: '01 · Recipe',
+                        src: 'assets/godrej/1.png',
+                        title: 'Step 1 · Chair Recipe Selection',
+                        desc: 'Select the chair model recipe (such as KROY) to load calibration settings and check fixture and camera status.'
+                    },
+                    {
+                        tab: '02 · Pass 1 (0°)',
+                        src: 'assets/godrej/3.png',
+                        title: 'Step 2 · Pass 1 Capture (Back & Front)',
+                        desc: 'With fixture at 0° home and cameras live, captures dual-camera views of the back and front seat edges.'
+                    },
+                    {
+                        tab: '03 · 90° Rotate',
+                        src: 'assets/godrej/4.png',
+                        title: 'Step 3 · Physical Push-Button 90° Rotation',
+                        desc: 'After back and front capture, pressing the physical push button rotates the fixture 90° for the next pass.'
+                    },
+                    {
+                        tab: '04 · Pass 2 (90°)',
+                        src: 'assets/godrej/6.png',
+                        title: 'Step 4 · Pass 2 Capture (Right & Left)',
+                        desc: 'With fixture rotated to 90°, captures right and left side profiles for full perimeter coverage.'
+                    },
+                    {
+                        tab: '05 · Mode Select',
+                        src: 'assets/godrej/7.png',
+                        title: 'Step 5 · Calibration or Testing Mode',
+                        desc: 'Once all four side captures complete, choose Calibration Mode or Testing Mode to run inspection.'
+                    },
+                    {
+                        tab: '06 · Inspection Result',
+                        src: 'assets/godrej/8.png',
+                        title: 'Step 6 · Multi-Side Defect & Staple Report',
+                        desc: 'Displays per-side pass/fail status, boss verification counts, total staples counted, and bypass/retest controls.'
+                    },
+                    {
+                        tab: '07 · QR Record',
+                        src: 'assets/godrej/9.png',
+                        title: 'Step 7 · QR Code Traceability Label',
+                        desc: 'Generates a QR code and printed summary containing Chair ID, PASS/FAIL result, total staples, date, and time.'
+                    }
+                ]
+            });
+
+            const activeModals = [parkomateModal, godrejModal].filter(Boolean);
+
+            document.addEventListener('keydown', (e) => {
+                const openModal = activeModals.find((m) => m.isOpen());
+                if (!openModal) return;
+                if (e.key === 'Escape') openModal.close();
+                if (e.key === 'ArrowRight') openModal.next();
+                if (e.key === 'ArrowLeft') openModal.prev();
+            });
+        })();
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
