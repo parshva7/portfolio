@@ -10,9 +10,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        @media (max-width:800px) { .experience-layout { grid-template-columns:1fr; gap:35px; } .experience-heading > p:last-child { max-width:520px; } }
-        @media (max-width:520px) { .experience-card { padding:23px; box-shadow:9px 10px 0 #bef264; } .experience-title { align-items:flex-start; } .inspection-visual { width:100px; height:85px; flex-basis:100px; } .inspect-seat { top:32px; left:19px; } .experience-meta span:last-child { margin-left:0; } }
+ <style>
+        .experience-section .experience-layout {
+            align-items: start !important;
+        }
+
+        .experience-section .experience-heading {
+            align-self: start !important;
+            position: static !important;
+            top: auto !important;
+        }
+ 
+      @media (max-width:520px) { .experience-card { padding:23px; box-shadow:9px 10px 0 #bef264; } .experience-title { align-items:flex-start; } .inspection-visual { width:100px; height:85px; flex-basis:100px; } .inspect-seat { top:32px; left:19px; } .experience-meta span:last-child { margin-left:0; } }
         .achievement-badge { position:relative; isolation:isolate; overflow:hidden; padding:17px 18px; border-color:rgba(253,224,71,.55); background:linear-gradient(110deg,rgba(120,53,15,.5),rgba(250,204,21,.13) 48%,rgba(30,41,59,.4)); box-shadow:inset 0 1px rgba(255,255,255,.09),0 10px 25px rgba(2,6,23,.18); } .achievement-badge::before { content:''; position:absolute; z-index:-1; top:-110%; bottom:-110%; width:34%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); transform:rotate(19deg); animation:achievementShine 4.2s ease-in-out infinite; } .achievement-medal { width:59px; height:59px; flex-basis:59px; background:conic-gradient(from 30deg,#fef3c7,#f59e0b,#fff7d6,#d97706,#fef3c7); color:#6b3400; box-shadow:0 0 0 1px #fde68a,0 8px 16px rgba(120,53,15,.5); animation:achievementFloat 3.2s ease-in-out infinite; } .achievement-medal::before { width:76px; height:76px; border-style:solid; border-color:rgba(253,224,71,.24); animation:achievementOrbit 5s linear infinite; } .achievement-medal::after { content:'✦'; position:absolute; top:-15px; right:-14px; color:#fef08a; font-size:1rem; text-shadow:0 0 12px #fde047; animation:achievementSpark 1.7s ease-in-out infinite; } .achievement-medal i { top:7px; left:50%; transform:translateX(-50%); padding:2px 5px; border-radius:4px; color:#7c2d12; background:rgba(255,255,255,.48); font-size:.48rem; letter-spacing:.06em; } .achievement-medal span { margin-top:13px; font-size:1.45rem; filter:drop-shadow(0 1px 0 #fef3c7); } .achievement-badge p { color:#fde68a; } .achievement-badge h4 { font-size:.94rem; } @keyframes achievementFloat { 50% { transform:translateY(-6px) rotate(5deg); } } @keyframes achievementOrbit { to { transform:rotate(360deg); } } @keyframes achievementSpark { 50% { transform:scale(1.6) rotate(45deg); opacity:.48; } } @keyframes achievementShine { 0%,55% { left:-45%; } 100% { left:125%; } }
         .education-section { background:linear-gradient(135deg,#fff7ed,#fffbeb 55%,#fef3c7); overflow:hidden; } .education-layout { display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:9%; } .education-visual { min-height:330px; display:grid; place-items:center; position:relative; } .knowledge-orbit { position:absolute; width:250px; aspect-ratio:1; border:1px dashed rgba(180,83,9,.38); border-radius:50%; animation:spin 16s linear infinite; } .knowledge-orbit i { position:absolute; top:13px; left:50%; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 16px #f59e0b; } .orbit-b { width:175px; border-style:solid; border-color:rgba(124,58,237,.28); animation-direction:reverse; animation-duration:10s; } .orbit-b i { background:#8b5cf6; box-shadow:0 0 16px #8b5cf6; } .graduation-cap { width:110px; height:92px; position:relative; z-index:1; animation:capFloat 3.4s ease-in-out infinite; } .graduation-cap b { position:absolute; top:18px; left:4px; width:102px; height:49px; background:#4c1d95; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); box-shadow:0 8px 14px rgba(76,29,149,.25); } .graduation-cap i { position:absolute; top:57px; left:35px; width:42px; height:22px; border-radius:0 0 16px 16px; background:#6d28d9; } .graduation-cap::after { content:''; position:absolute; top:40px; right:0; width:2px; height:41px; background:#f59e0b; transform:rotate(18deg); transform-origin:top; } .knowledge-label { position:absolute; bottom:20px; color:#92400e; font:600 .66rem var(--mono); letter-spacing:.17em; } .education-card { padding:35px; border:1px solid #fed7aa; border-radius:16px; background:rgba(255,255,255,.75); box-shadow:16px 18px 0 #fdba74; backdrop-filter:blur(10px); } .education-card h2 { margin:13px 0 28px; font-size:clamp(2rem,4vw,3.5rem); } .education-school { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 0; border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa; } .education-school h3 { font-size:1.1rem; } .education-school p,.education-degree { color:#8a5b35; font-size:.8rem; } .education-school > span { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:#fff; background:#7c3aed; font:600 .68rem var(--mono); animation:schoolBadge 2.5s ease-in-out infinite; } .education-degree { margin:20px 0; } .education-degree strong { color:#5b21b6; } .cgpa-meter { display:inline-flex; align-items:center; gap:7px; padding:11px 15px; border:1px solid #f3d4b1; border-radius:99px; background:#fff7ed; box-shadow:0 5px 14px rgba(180,83,9,.08); animation:cgpaFloat 3s ease-in-out infinite; } .cgpa-meter span { color:#92400e; font:500 .58rem var(--mono); text-transform:uppercase; letter-spacing:.08em; } .cgpa-meter strong { color:#7c3aed; font-size:1.65rem; letter-spacing:-.08em; } .cgpa-meter small { color:#9a7b5c; font:500 .65rem var(--mono); } .cgpa-meter em { color:#f59e0b; font-style:normal; animation:cgpaSpark 1.8s ease-in-out infinite; } @keyframes capFloat { 50% { transform:translateY(-13px) rotate(-4deg); } } @keyframes schoolBadge { 50% { transform:rotate(8deg) scale(1.08); } } @keyframes cgpaFloat { 50% { transform:translateY(-4px); box-shadow:0 8px 18px rgba(124,58,237,.16); } } @keyframes cgpaSpark { 50% { transform:scale(1.35) rotate(30deg); opacity:.45; } }
         @media (max-width:800px) { .education-layout { grid-template-columns:1fr; gap:20px; } .education-visual { min-height:250px; } }
@@ -139,8 +148,7 @@
                 </div>
             </div>
         </section>
-
-        <section id="experience" class="section experience-section">
+<section id="experience" class="section experience-section">
     <div class="container experience-layout">
         <div class="experience-heading reveal">
             <p class="eyebrow">03 — Experience</p>
@@ -148,64 +156,66 @@
             <p>Applied AI work where real-time computer vision meets production reliability.</p>
         </div>
 
-        <article class="experience-card reveal reveal-delay">
-            <div class="experience-meta"><span class="live-dot"></span><span>Nov 2026 — Present</span><span>Thane / Mumbai</span></div>
-            <figure class="experience-photo">
-                <img src="assets/parkomate.png" alt="Parkomate Solutions LLP office sign">
-                <figcaption><span></span> Parkomate Office · Thane</figcaption>
-                <div class="photo-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
-            </figure>
-            <div class="experience-title">
-                <div>
-                    <p>AI / Computer Vision Intern</p>
-                    <h3>Parkomate Solutions LLP</h3>
-                    <span>Smart Parking Infrastructure &amp; Analytics</span>
+        <div class="experience-list">
+            <article class="experience-card reveal reveal-delay">
+                <div class="experience-meta"><span class="live-dot"></span><span>Nov 2026 — Present</span><span>Thane</span></div>
+                <figure class="experience-photo">
+                    <img src="parkomate.png" alt="Parkomate Solutions LLP office sign">
+                    <figcaption><span></span> Parkomate Office · Thane</figcaption>
+                    <div class="photo-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
+                </figure>
+                <div class="experience-title">
+                    <div>
+                        <p>AI / ML Intern</p>
+                        <h3>Parkomate Solutions LLP</h3>
+                        <span>Smart Parking Infrastructure &amp; Analytics</span>
+                    </div>
                 </div>
-            </div>
-            <ul class="experience-points">
-                <li>Developing custom <strong>YOLO models</strong> for real-time two-wheeler and four-wheeler detection, tracking, and counting across live site feeds.</li>
-                <li>Engineering an end-to-end <strong>Automatic Number Plate Recognition (ANPR)</strong> pipeline combining object detection and OCR to automate vehicle logging and gate access.</li>
-            </ul>
-            <div class="experience-tags">
-                <span>YOLO</span>
-                <span>ANPR</span>
-                <span>Camera PGS</span>
-                <span>Computer Vision</span>
-            </div>
-        </article>
+                <ul class="experience-points">
+                    <li>Built custom <strong>YOLO models</strong> for real-time two-wheeler and four-wheeler detection and tracking (<strong>99.2% bay recall, 94.3% score</strong>).</li>
+                    <li>Working on an end-to-end <strong>Automatic Number Plate Recognition (ANPR)</strong> pipeline and <strong>Camera Parking Guidance System (CPGS)</strong> with live dashboard analytics.</li>
+                </ul>
+                <div class="experience-tags">
+                    <span>YOLO</span>
+                    <span>ANPR</span>
+                    <span>Camera PGS</span>
+                    <span>Computer Vision</span>
+                </div>
+            </article>
 
-        <article class="experience-card reveal reveal-delay">
-            <div class="experience-meta"><span class="live-dot"></span><span>Jun 2026 — Oct 2026</span><span>Mumbai</span></div>
-            <figure class="experience-photo">
-                <img src="assets/interio-godrej.png" alt="Interio by Godrej manufacturing and OEC office sign">
-                <figcaption><span></span> Interio Campus · Mumbai</figcaption>
-                <div class="photo-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
-            </figure>
-            <div class="experience-title">
-                <div>
-                    <p>AI Engineer</p>
-                    <h3>Godrej Enterprises Group</h3>
-                    <span>Interio Business</span>
+            <article class="experience-card reveal reveal-delay">
+                <div class="experience-meta"><span>Jun 2026 — Oct 2026</span><span>Mumbai</span></div>
+                <figure class="experience-photo">
+                    <img src="interio-godrej.png" alt="Interio by Godrej manufacturing and OEC office sign">
+                    <figcaption><span></span> Interio Campus · Mumbai</figcaption>
+                    <div class="photo-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
+                </figure>
+                <div class="experience-title">
+                    <div>
+                        <p>AI Engineer</p>
+                        <h3>Godrej Enterprises Group</h3>
+                        <span>Interio Business</span>
+                    </div>
                 </div>
-            </div>
-            <ul class="experience-points">
-                <li>Engineered a computer vision system for chair-seat inspection, automating <strong>100% of the manual inspection process.</strong></li>
-                <li>Built a multi-view image pipeline for real-time defect detection, preventing defective units from reaching load testing.</li>
-            </ul>
-            <div class="experience-tags">
-                <span>Computer Vision</span>
-                <span>Real-time Detection</span>
-                <span>Quality Automation</span>
-            </div>
-            <div class="achievement-badge">
-                <div class="achievement-medal" aria-hidden="true"><i>TOP 3</i><span>★</span></div>
-                <div>
-                    <p>Achievement unlocked</p>
-                    <h4>Second Runner-up · AUTOMAX 2026</h4>
-                    <span>Internal Automation Exhibition · Godrej Enterprises Group (Interio Business)</span>
+                <ul class="experience-points">
+                    <li>Engineered a computer vision system for chair-seat inspection, automating <strong>100% of the manual inspection process.</strong></li>
+                    <li>Built a multi-view image pipeline for real-time defect detection, preventing defective units from reaching load testing.</li>
+                </ul>
+                <div class="experience-tags">
+                    <span>Computer Vision</span>
+                    <span>Real-time Detection</span>
+                    <span>Quality Automation</span>
                 </div>
-            </div>
-        </article>
+                <div class="achievement-badge">
+                    <div class="achievement-medal" aria-hidden="true"><i>TOP 3</i><span>★</span></div>
+                    <div>
+                        <p>Achievement unlocked</p>
+                        <h4>Second Runner-up · AUTOMAX 2026</h4>
+                        <span>Internal Automation Exhibition · Godrej Enterprises Group (Interio Business)</span>
+                    </div>
+                </div>
+            </article>
+        </div>
     </div>
 </section>
 
