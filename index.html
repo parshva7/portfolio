@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Portfolio of Parshva Panchal, a software developer building thoughtful digital products.">
     <title>Parshva Panchal</title>
     <link rel="icon" type="image/png" href="assets/parshva/img.png">
@@ -11,21 +11,33 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Ensure animations & scroll reveals stay active on mobile */
+        *, *::before, *::after {
+            animation-play-state: running !important;
+        }
+
+        .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            visibility: visible !important;
+        }
+
         /* Live Background Fast-Moving Job Hunt Canvas */
         #bgJobHuntCanvas {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100dvh;
+            width: 100%;
+            height: 100%;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.88;
+            opacity: 0.9;
+            transform: translateZ(0);
         }
 
         .job-hunt-hud {
             position: fixed;
             right: 16px;
-            bottom: 16px;
+            bottom: max(16px, env(safe-area-inset-bottom));
             z-index: 25;
             pointer-events: none;
             display: inline-flex;
@@ -33,13 +45,13 @@
             gap: 8px;
             padding: 7px 12px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(190, 242, 100, 0.45);
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(190, 242, 100, 0.5);
             color: #f8fafc;
             font-family: 'DM Mono', monospace;
             font-size: 0.66rem;
             letter-spacing: 0.08em;
-            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.24);
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.25);
             backdrop-filter: blur(8px);
         }
 
@@ -49,7 +61,7 @@
             border-radius: 50%;
             background: #bef264;
             box-shadow: 0 0 10px #bef264;
-            animation: pulseBlink 1.4s ease-in-out infinite;
+            animation: pulseBlink 1.3s ease-in-out infinite;
         }
 
         .job-hunt-hud strong {
@@ -68,7 +80,7 @@
             border: 1.5px solid #bef264;
             color: #ffffff;
             font-family: 'Manrope', sans-serif;
-            font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+            font-size: clamp(0.72rem, 3vw, 0.84rem);
             font-weight: 700;
             line-height: 1.25;
             max-width: calc(100vw - 24px);
@@ -122,10 +134,10 @@
             z-index: 300;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .job-hunt-hud {
                 right: 12px;
-                bottom: 12px;
+                bottom: max(12px, env(safe-area-inset-bottom));
                 padding: 6px 10px;
                 font-size: 0.6rem;
             }
@@ -854,7 +866,6 @@
             opacity: 0 !important;
         }
 
-        /* Instant center dot */
         .ai-cursor-core {
             width: 7px;
             height: 7px;
@@ -865,7 +876,6 @@
             transition: transform 0.15s ease, background 0.2s ease;
         }
 
-        /* Lagging vision reticle ring */
         .ai-cursor {
             width: 38px;
             height: 38px;
@@ -912,7 +922,6 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        /* Hover Morph State */
         .ai-cursor.is-hover {
             width: 56px;
             height: 56px;
@@ -933,7 +942,6 @@
             box-shadow: 0 0 12px #7c3aed;
         }
 
-        /* Continuous Click Combo & Multi-Layer Pulse Animations */
         .ai-cursor.is-punching {
             transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(0.76) !important;
             border-color: #bef264;
@@ -1008,7 +1016,6 @@
             animation: comboSparkBurst 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Burst Finisher Blast on Stop */
         .ai-burst-wave {
             position: fixed;
             top: 0;
@@ -1710,7 +1717,6 @@
     <footer><div class="container footer-wrap"><a class="logo" href="#home"><span>PP</span> Parshva Panchal</a><p>© <span id="year"></span> Built with intention.</p><div class="social-links"><a href="https://linkedin.com/in/parshvap1" aria-label="Contact me on LinkedIn">in</a><a href="https://github.com/parshva7" aria-label="Contact me on GitHub">gh</a></div></div></footer>
     <script>
         (function () {
-            // 1. Whole-Portfolio Fast-Moving Job Catcher Game (Responsive & Touch-Ready)
             const bgCanvas = document.getElementById('bgJobHuntCanvas');
             const hiredCountEl = document.getElementById('jobHiredCount');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1767,9 +1773,9 @@
                     const title = existingTitle || spec.title;
                     const { isMobile, topSafe, bottomSafe } = getBounds();
                     const fromLeft = Math.random() > 0.5;
-                    const speed = isMobile ? randRange(125, 205) : randRange(170, 285);
+                    const speed = isMobile ? randRange(135, 220) : randRange(175, 290);
                     const vyDir = Math.random() > 0.5 ? 1 : -1;
-                    const vy = (isMobile ? randRange(42, 95) : randRange(55, 135)) * vyDir;
+                    const vy = (isMobile ? randRange(48, 105) : randRange(55, 135)) * vyDir;
                     const cardW = isMobile
                         ? Math.min(168, Math.max(128, title.length * 7.2 + 24))
                         : Math.min(212, Math.max(156, title.length * 9.2 + 34));
@@ -1787,7 +1793,7 @@
                         w: cardW,
                         h: cardH,
                         wobblePhase: randRange(0, Math.PI * 2),
-                        wobbleAmp: isMobile ? randRange(10, 22) : randRange(14, 34),
+                        wobbleAmp: isMobile ? randRange(12, 24) : randRange(14, 34),
                         trail: []
                     };
                 }
@@ -1800,12 +1806,12 @@
 
                 function resizeCanvas() {
                     const prevMobile = width > 0 && width < 640;
-                    width = window.innerWidth;
-                    height = window.innerHeight;
+                    width = window.innerWidth || document.documentElement.clientWidth;
+                    height = window.innerHeight || document.documentElement.clientHeight;
                     const nextMobile = width < 640;
                     dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    bgCanvas.width = Math.floor(width * dpr);
-                    bgCanvas.height = Math.floor(height * dpr);
+                    bgCanvas.width = Math.max(1, Math.floor(width * dpr));
+                    bgCanvas.height = Math.max(1, Math.floor(height * dpr));
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
                     if (jobs.length === 0 || prevMobile !== nextMobile) {
@@ -1833,12 +1839,12 @@
 
                 catchJobAtPoint = function (clientX, clientY) {
                     let bestIdx = -1;
-                    let bestDist = width < 640 ? 78 : 72;
+                    let bestDist = width < 640 ? 84 : 74;
 
                     for (let i = 0; i < jobs.length; i++) {
                         const j = jobs[i];
-                        const insideX = Math.abs(clientX - j.x) <= j.w * 0.64;
-                        const insideY = Math.abs(clientY - j.y) <= j.h * 0.85;
+                        const insideX = Math.abs(clientX - j.x) <= j.w * 0.68;
+                        const insideY = Math.abs(clientY - j.y) <= j.h * 0.92;
                         const dist = Math.hypot(clientX - j.x, clientY - j.y);
 
                         if ((insideX && insideY) || dist < bestDist) {
@@ -1856,7 +1862,7 @@
                             x: caught.x,
                             y: caught.y,
                             r: 12,
-                            maxR: width < 640 ? 74 : 92,
+                            maxR: width < 640 ? 78 : 92,
                             alpha: 0.95,
                             color: caught.accent
                         });
@@ -1870,6 +1876,7 @@
 
                 resizeCanvas();
                 window.addEventListener('resize', resizeCanvas);
+                window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
                 function updateJobs(dt) {
                     const { topSafe, bottomSafe } = getBounds();
@@ -1878,7 +1885,7 @@
                         j.trail.push({ x: j.x, y: j.y });
                         if (j.trail.length > 8) j.trail.shift();
 
-                        j.wobblePhase += dt * 4.4;
+                        j.wobblePhase += dt * 4.6;
                         j.x += j.vx * dt;
                         j.y += (j.vy + Math.cos(j.wobblePhase) * j.wobbleAmp) * dt;
 
@@ -1900,7 +1907,7 @@
 
                     for (let i = hitRings.length - 1; i >= 0; i--) {
                         const hr = hitRings[i];
-                        hr.r += dt * 145;
+                        hr.r += dt * 150;
                         hr.alpha -= dt * 1.45;
                         if (hr.alpha <= 0 || hr.r >= hr.maxR) {
                             hitRings.splice(i, 1);
@@ -1921,7 +1928,7 @@
                                 else ctx.lineTo(pt.x, pt.y);
                             });
                             ctx.strokeStyle = j.accent;
-                            ctx.globalAlpha = 0.22;
+                            ctx.globalAlpha = 0.24;
                             ctx.lineWidth = 2;
                             ctx.stroke();
                             ctx.restore();
@@ -1977,7 +1984,7 @@
                 requestAnimationFrame(loop);
             }
 
-            // 2. Experience Work Showcase Modals
+            // Experience Work Showcase Modals
             function setupShowcaseModal(config) {
                 const modal = document.getElementById(config.modalId);
                 const openBtn = document.getElementById(config.openBtnId);
@@ -2198,7 +2205,7 @@
                 if (e.key === 'ArrowLeft') openModal.prev();
             });
 
-            // 3. Pointer & Touch Bursts + Desktop Custom Vision Reticle Cursor
+            // Pointer & Touch Bursts + Desktop Custom Vision Reticle Cursor
             const cursorOuter = document.getElementById('aiCursor');
             const cursorCore = document.getElementById('aiCursorCore');
             const cursorTag = document.getElementById('aiCursorTag');
@@ -2306,6 +2313,8 @@
                         const landed = catchJobAtPoint(e.clientX, e.clientY);
                         if (landed) {
                             spawnClickBurst(e.clientX, e.clientY, 5);
+                        } else if (!isFinePointer) {
+                            spawnClickBurst(e.clientX, e.clientY, 2);
                         }
                     }
                 });
