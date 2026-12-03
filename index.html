@@ -16,16 +16,16 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.85;
+            opacity: 0.88;
         }
 
         .job-hunt-hud {
             position: fixed;
-            right: 22px;
-            bottom: 22px;
+            right: 16px;
+            bottom: 16px;
             z-index: 25;
             pointer-events: none;
             display: inline-flex;
@@ -33,7 +33,7 @@
             gap: 8px;
             padding: 7px 12px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.86);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(190, 242, 100, 0.45);
             color: #f8fafc;
             font-family: 'DM Mono', monospace;
@@ -49,6 +49,7 @@
             border-radius: 50%;
             background: #bef264;
             box-shadow: 0 0 10px #bef264;
+            animation: pulseBlink 1.4s ease-in-out infinite;
         }
 
         .job-hunt-hud strong {
@@ -67,9 +68,10 @@
             border: 1.5px solid #bef264;
             color: #ffffff;
             font-family: 'Manrope', sans-serif;
-            font-size: 0.78rem;
+            font-size: clamp(0.72rem, 2.8vw, 0.82rem);
             font-weight: 700;
             line-height: 1.25;
+            max-width: calc(100vw - 24px);
             white-space: nowrap;
             box-shadow: 0 14px 34px rgba(15, 23, 42, 0.45), 0 0 22px rgba(190, 242, 100, 0.35);
             animation: jobToastFloat 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -78,7 +80,7 @@
         .job-hired-toast span {
             display: block;
             font-family: 'DM Mono', monospace;
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 500;
             color: #bef264;
             letter-spacing: 0.08em;
@@ -118,6 +120,15 @@
 
         .portfolio-intro {
             z-index: 300;
+        }
+
+        @media (max-width: 600px) {
+            .job-hunt-hud {
+                right: 12px;
+                bottom: 12px;
+                padding: 6px 10px;
+                font-size: 0.6rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1113,7 +1124,7 @@
             }
         }
 
-        @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+        @media (prefers-reduced-motion: reduce) {
             .ai-cursor,
             .ai-cursor-core,
             .ai-cursor-combo,
@@ -1699,20 +1710,20 @@
     <footer><div class="container footer-wrap"><a class="logo" href="#home"><span>PP</span> Parshva Panchal</a><p>© <span id="year"></span> Built with intention.</p><div class="social-links"><a href="https://linkedin.com/in/parshvap1" aria-label="Contact me on LinkedIn">in</a><a href="https://github.com/parshva7" aria-label="Contact me on GitHub">gh</a></div></div></footer>
     <script>
         (function () {
-            // 1. Whole-Portfolio Fast-Moving Job Catcher Game (Fresh run every load)
+            // 1. Whole-Portfolio Fast-Moving Job Catcher Game (Responsive & Touch-Ready)
             const bgCanvas = document.getElementById('bgJobHuntCanvas');
             const hiredCountEl = document.getElementById('jobHiredCount');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             const roleCatalog = [
-                { title: 'AI / ML Engineer', badge: 'VISION · YOLO', accent: '#65a30d', fill: 'rgba(190, 242, 100, 0.24)' },
-                { title: 'Computer Vision Dev', badge: 'OPENCV · EDGE', accent: '#7c3aed', fill: 'rgba(139, 92, 246, 0.14)' },
-                { title: 'Agentic AI Architect', badge: 'LLM · TOOLS', accent: '#0284c7', fill: 'rgba(56, 189, 248, 0.16)' },
-                { title: 'Full-Stack AI Builder', badge: 'REACT · API', accent: '#4f46e5', fill: 'rgba(99, 102, 241, 0.14)' },
-                { title: 'Data Analytics Lead', badge: 'SQL · VIZ', accent: '#0d9488', fill: 'rgba(45, 212, 191, 0.15)' },
-                { title: 'Applied ML Intern', badge: 'CPGS · ANPR', accent: '#9333ea', fill: 'rgba(192, 132, 252, 0.16)' },
-                { title: 'Automation AI Eng', badge: 'QC · 90° RIG', accent: '#4d7c0f', fill: 'rgba(163, 230, 53, 0.2)' },
-                { title: 'ML & Data Engineer', badge: 'XGB · OCR', accent: '#6d28d9', fill: 'rgba(167, 139, 250, 0.16)' }
+                { title: 'AI / ML Engineer', badge: 'VISION · YOLO', accent: '#65a30d', fill: 'rgba(190, 242, 100, 0.25)' },
+                { title: 'Computer Vision Dev', badge: 'OPENCV · EDGE', accent: '#7c3aed', fill: 'rgba(139, 92, 246, 0.16)' },
+                { title: 'Agentic AI Architect', badge: 'LLM · TOOLS', accent: '#0284c7', fill: 'rgba(56, 189, 248, 0.17)' },
+                { title: 'Full-Stack AI Builder', badge: 'REACT · API', accent: '#4f46e5', fill: 'rgba(99, 102, 241, 0.16)' },
+                { title: 'Data Analytics Lead', badge: 'SQL · VIZ', accent: '#0d9488', fill: 'rgba(45, 212, 191, 0.16)' },
+                { title: 'Applied ML Intern', badge: 'CPGS · ANPR', accent: '#9333ea', fill: 'rgba(192, 132, 252, 0.17)' },
+                { title: 'Automation AI Eng', badge: 'QC · 90° RIG', accent: '#4d7c0f', fill: 'rgba(163, 230, 53, 0.22)' },
+                { title: 'ML & Data Engineer', badge: 'XGB · OCR', accent: '#6d28d9', fill: 'rgba(167, 139, 250, 0.17)' }
             ];
 
             let catchJobAtPoint = null;
@@ -1724,7 +1735,6 @@
                 let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
                 const randRange = (min, max) => min + Math.random() * (max - min);
-                const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
                 const shuffle = (arr) => {
                     const copy = arr.slice();
                     for (let i = copy.length - 1; i > 0; i--) {
@@ -1745,29 +1755,39 @@
                     return roleDeck.pop();
                 }
 
+                function getBounds() {
+                    const isMobile = width < 640;
+                    const topSafe = isMobile ? 76 : 86;
+                    const bottomSafe = Math.max(topSafe + 80, height - (isMobile ? 64 : 74));
+                    return { isMobile, topSafe, bottomSafe };
+                }
+
                 function spawnJob(existingTitle) {
                     const spec = nextRoleSpec();
                     const title = existingTitle || spec.title;
+                    const { isMobile, topSafe, bottomSafe } = getBounds();
                     const fromLeft = Math.random() > 0.5;
-                    const speed = randRange(165, 285);
+                    const speed = isMobile ? randRange(125, 205) : randRange(170, 285);
                     const vyDir = Math.random() > 0.5 ? 1 : -1;
-                    const vy = randRange(55, 135) * vyDir;
-                    const topSafe = 86;
-                    const bottomSafe = Math.max(topSafe + 80, height - 72);
+                    const vy = (isMobile ? randRange(42, 95) : randRange(55, 135)) * vyDir;
+                    const cardW = isMobile
+                        ? Math.min(168, Math.max(128, title.length * 7.2 + 24))
+                        : Math.min(212, Math.max(156, title.length * 9.2 + 34));
+                    const cardH = isMobile ? 38 : 44;
 
                     return {
                         title,
                         badge: spec.badge,
                         accent: spec.accent,
                         fill: spec.fill,
-                        x: fromLeft ? randRange(-140, width * 0.35) : randRange(width * 0.65, width + 140),
-                        y: randRange(topSafe, bottomSafe),
+                        x: fromLeft ? randRange(-110, width * 0.35) : randRange(width * 0.65, width + 110),
+                        y: randRange(topSafe + 16, Math.max(topSafe + 24, bottomSafe - 16)),
                         vx: (fromLeft ? 1 : -1) * speed,
                         vy,
-                        w: Math.min(210, Math.max(156, title.length * 9.2 + 34)),
-                        h: 44,
+                        w: cardW,
+                        h: cardH,
                         wobblePhase: randRange(0, Math.PI * 2),
-                        wobbleAmp: randRange(14, 34),
+                        wobbleAmp: isMobile ? randRange(10, 22) : randRange(14, 34),
                         trail: []
                     };
                 }
@@ -1779,20 +1799,31 @@
                 }
 
                 function resizeCanvas() {
+                    const prevMobile = width > 0 && width < 640;
                     width = window.innerWidth;
                     height = window.innerHeight;
+                    const nextMobile = width < 640;
                     dpr = Math.min(window.devicePixelRatio || 1, 2);
                     bgCanvas.width = Math.floor(width * dpr);
                     bgCanvas.height = Math.floor(height * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                    if (jobs.length === 0) initJobs();
+
+                    if (jobs.length === 0 || prevMobile !== nextMobile) {
+                        initJobs();
+                    } else {
+                        const { topSafe, bottomSafe } = getBounds();
+                        jobs.forEach((j) => {
+                            j.y = Math.max(topSafe, Math.min(bottomSafe, j.y));
+                        });
+                    }
                 }
 
                 function showHiredToast(x, y, jobTitle) {
                     const toast = document.createElement('div');
                     toast.className = 'job-hired-toast';
-                    const clampedX = Math.max(130, Math.min(window.innerWidth - 130, x));
-                    const clampedY = Math.max(85, Math.min(window.innerHeight - 50, y));
+                    const padX = window.innerWidth < 600 ? 120 : 145;
+                    const clampedX = Math.max(padX, Math.min(window.innerWidth - padX, x));
+                    const clampedY = Math.max(85, Math.min(window.innerHeight - 54, y));
                     toast.style.setProperty('--tx', `${clampedX}px`);
                     toast.style.setProperty('--ty', `${clampedY}px`);
                     toast.innerHTML = `<span>ROLE LOCKED</span>Congrats, you're hired as ${jobTitle}!`;
@@ -1802,15 +1833,13 @@
 
                 catchJobAtPoint = function (clientX, clientY) {
                     let bestIdx = -1;
-                    let bestDist = 72;
+                    let bestDist = width < 640 ? 78 : 72;
 
                     for (let i = 0; i < jobs.length; i++) {
                         const j = jobs[i];
-                        const cx = j.x;
-                        const cy = j.y;
-                        const insideX = Math.abs(clientX - cx) <= j.w * 0.58;
-                        const insideY = Math.abs(clientY - cy) <= j.h * 0.72;
-                        const dist = Math.hypot(clientX - cx, clientY - cy);
+                        const insideX = Math.abs(clientX - j.x) <= j.w * 0.64;
+                        const insideY = Math.abs(clientY - j.y) <= j.h * 0.85;
+                        const dist = Math.hypot(clientX - j.x, clientY - j.y);
 
                         if ((insideX && insideY) || dist < bestDist) {
                             bestDist = dist;
@@ -1827,7 +1856,7 @@
                             x: caught.x,
                             y: caught.y,
                             r: 12,
-                            maxR: 92,
+                            maxR: width < 640 ? 74 : 92,
                             alpha: 0.95,
                             color: caught.accent
                         });
@@ -1843,12 +1872,11 @@
                 window.addEventListener('resize', resizeCanvas);
 
                 function updateJobs(dt) {
-                    const topSafe = 78;
-                    const bottomSafe = Math.max(topSafe + 70, height - 64);
+                    const { topSafe, bottomSafe } = getBounds();
 
                     jobs.forEach((j) => {
                         j.trail.push({ x: j.x, y: j.y });
-                        if (j.trail.length > 9) j.trail.shift();
+                        if (j.trail.length > 8) j.trail.shift();
 
                         j.wobblePhase += dt * 4.4;
                         j.x += j.vx * dt;
@@ -1862,17 +1890,17 @@
                             j.vy = -Math.abs(j.vy);
                         }
 
-                        const pad = j.w + 90;
+                        const pad = j.w + 70;
                         if (j.vx > 0 && j.x > width + pad) {
-                            Object.assign(j, spawnJob(j.title), { x: -pad * 0.6 });
+                            Object.assign(j, spawnJob(j.title), { x: -pad * 0.55 });
                         } else if (j.vx < 0 && j.x < -pad) {
-                            Object.assign(j, spawnJob(j.title), { x: width + pad * 0.6 });
+                            Object.assign(j, spawnJob(j.title), { x: width + pad * 0.55 });
                         }
                     });
 
                     for (let i = hitRings.length - 1; i >= 0; i--) {
                         const hr = hitRings[i];
-                        hr.r += dt * 150;
+                        hr.r += dt * 145;
                         hr.alpha -= dt * 1.45;
                         if (hr.alpha <= 0 || hr.r >= hr.maxR) {
                             hitRings.splice(i, 1);
@@ -1882,9 +1910,9 @@
 
                 function drawJobs() {
                     ctx.clearRect(0, 0, width, height);
+                    const isMobile = width < 640;
 
                     jobs.forEach((j) => {
-                        // Motion streak
                         if (j.trail.length > 1) {
                             ctx.save();
                             ctx.beginPath();
@@ -1907,24 +1935,23 @@
                         ctx.strokeStyle = j.accent;
                         ctx.lineWidth = 1.4;
                         ctx.beginPath();
-                        ctx.roundRect(left, top, j.w, j.h, 11);
+                        ctx.roundRect(left, top, j.w, j.h, 10);
                         ctx.fill();
                         ctx.stroke();
 
-                        // Corner reticle ticks
                         ctx.fillStyle = j.accent;
-                        ctx.fillRect(left - 2, top - 2, 6, 2);
-                        ctx.fillRect(left - 2, top - 2, 2, 6);
-                        ctx.fillRect(left + j.w - 4, top + j.h, 6, 2);
-                        ctx.fillRect(left + j.w + 2, top + j.h - 4, 2, 6);
+                        ctx.fillRect(left - 2, top - 2, 5, 2);
+                        ctx.fillRect(left - 2, top - 2, 2, 5);
+                        ctx.fillRect(left + j.w - 3, top + j.h, 5, 2);
+                        ctx.fillRect(left + j.w + 1, top + j.h - 3, 2, 5);
 
-                        ctx.font = '500 9px "DM Mono", monospace';
+                        ctx.font = `500 ${isMobile ? 8 : 9}px "DM Mono", monospace`;
                         ctx.fillStyle = j.accent;
-                        ctx.fillText(j.badge, left + 10, top + 14);
+                        ctx.fillText(j.badge, left + 8, top + (isMobile ? 12 : 14));
 
-                        ctx.font = '700 11.5px "Manrope", sans-serif';
+                        ctx.font = `700 ${isMobile ? 10 : 11.5}px "Manrope", sans-serif`;
                         ctx.fillStyle = '#0f172a';
-                        ctx.fillText(j.title, left + 10, top + 31);
+                        ctx.fillText(j.title, left + 8, top + (isMobile ? 27 : 31));
                         ctx.restore();
                     });
 
@@ -2171,7 +2198,7 @@
                 if (e.key === 'ArrowLeft') openModal.prev();
             });
 
-            // 3. Custom AI Vision Reticle Cursor + Continuous Rapid-Click Combo + Burst Finisher Blast
+            // 3. Pointer & Touch Bursts + Desktop Custom Vision Reticle Cursor
             const cursorOuter = document.getElementById('aiCursor');
             const cursorCore = document.getElementById('aiCursorCore');
             const cursorTag = document.getElementById('aiCursorTag');
@@ -2179,6 +2206,7 @@
             const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
             function spawnClickBurst(x, y, streak) {
+                if (reducedMotion) return;
                 const isHighStreak = streak >= 4;
                 const ringCount = Math.min(3, 1 + Math.floor((streak - 1) / 2));
 
@@ -2225,6 +2253,7 @@
             }
 
             function triggerBurstFinisher(x, y, finalStreak) {
+                if (reducedMotion) return;
                 const waveScale = Math.min(13, 7.5 + finalStreak * 0.45);
                 const colors = ['#bef264', '#a855f7', '#38bdf8', '#f0abfc', '#ffffff'];
 
@@ -2271,7 +2300,7 @@
             }
 
             if (!reducedMotion) {
-                document.addEventListener('mousedown', (e) => {
+                document.addEventListener('pointerdown', (e) => {
                     if (e.target && e.target.tagName === 'IFRAME') return;
                     if (typeof catchJobAtPoint === 'function') {
                         const landed = catchJobAtPoint(e.clientX, e.clientY);
